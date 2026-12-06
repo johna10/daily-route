@@ -1,0 +1,336 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Only the signed-in owner may touch users/{uid} and everything under it.
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validHabit(d) {
+      return d.keys().hasOnly(['icon','name','start','end','category','target','order','createdYm','archivedYm'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 120
+        && d.icon is string && d.icon.size() <= 16
+        && d.start is string && d.start.size() <= 5
+        && d.end is string && d.end.size() <= 5
+        && d.category in ['Health','Personal','Professional','Business']
+        && (d.target == null || (d.target is int && d.target >= 1 && d.target <= 31))
+        && d.order is int && d.order >= 0 && d.order < 500
+        && d.createdYm is string && d.createdYm.size() == 7
+
+        && (d.archivedYm == null || (d.archivedYm is string && d.archivedYm.size() == 7));
+    }
+
+    // Profile: name/email/createdAt from Google sign-in, plus the user's own
+    // displayName and photo ('' = removed; a small JPEG data URL, max ~150 KB).
+    function validProfile(d) {
+      return d.keys().hasOnly(['name','email','createdAt','displayName','photo'])
+        && (!('name' in d) || (d.name is string && d.name.size() <= 200))
+        && (!('email' in d) || (d.email is string && d.email.size() <= 320))
+        && (!('createdAt' in d) || d.createdAt is int)
+        && (!('displayName' in d) || (d.displayName is string && d.displayName.size() > 0 && d.displayName.size() <= 40))
+        && (!('photo' in d) || (d.photo is string && d.photo.size() <= 150000
+              && d.photo.matches('^(data:image/jpeg;base64,[A-Za-z0-9+/=]+)?$')));
+    }
+
+    function isDate(s) {
+      return s is string && s.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+    function optStr(d, k, max) {
+      return !(k in d) || (d[k] is string && d[k].size() <= max);
+    }
+
+    // Finance transaction: users/{uid}/txns/{id}
+    // type 'tr' = transfer between the user's own accounts (acct → to). rid = repeating rule that added it.
+    function validTx(d) {
+      return d.keys().hasOnly(['type','amount','cat','note','date','createdAt','acct','to','rid'])
+        && d.type in ['in','out','tr']
+        && d.amount is number && d.amount > 0 && d.amount < 1000000000000
+        && d.cat is string && d.cat.size() > 0 && d.cat.size() <= 24
+        && d.note is string && d.note.size() <= 120
+        && isDate(d.date)
+        && d.createdAt is int
+        && optStr(d, 'acct', 24) && optStr(d, 'to', 24) && optStr(d, 'rid', 40);
+    }
+
+    // Repeating rule: users/{uid}/recur/{id}  (freq w/m/y from `start`; `last` = last date it added, '' = none yet)
+    function validRecur(d) {
+      return d.keys().hasOnly(['type','amount','cat','note','acct','to','freq','start','last','paused','createdAt','end','skip'])
+        && d.type in ['in','out','tr']
+        && d.amount is number && d.amount > 0 && d.amount < 1000000000000
+        && d.cat is string && d.cat.size() > 0 && d.cat.size() <= 24
+        && d.note is string && d.note.size() <= 120
+        && d.freq in ['o','d','w','m','y']
+        && (!('end' in d) || isDate(d.end))
+        && (!('skip' in d) || (d.skip is list && d.skip.size() <= 500))
+        && isDate(d.start)
+        && d.last is string && (d.last == '' || isDate(d.last))
+        && d.paused is bool
+        && d.createdAt is int
+        && optStr(d, 'acct', 24) && optStr(d, 'to', 24);
+    }
+
+    // Savings goal: users/{uid}/goals/{id}  (bank = the bank it belongs to; missing = all banks)
+    function validGoal(d) {
+      return d.keys().hasOnly(['name','icon','target','saved','due','createdAt','bank'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 40
+        && d.icon is string && d.icon.size() <= 16
+        && d.target is number && d.target > 0 && d.target < 1000000000000
+        && d.saved is number && d.saved >= 0 && d.saved < 1000000000000
+        && d.due is string && (d.due == '' || isDate(d.due))
+        && d.createdAt is int
+        && optStr(d, 'bank', 24);
+    }
+
+    // Finance settings: users/{uid}/fin/settings
+    // currency, "All accounts" budget (null = off) / category budgets {cat: limit} / custom categories [{t,n,e}],
+    // banks [{id,n,c,budget,cb,cats}] and accounts [{id,n,e,o,k,b,l4}] (k = acc|upi|card|cash, b = bank id)
+    function validFin(d) {
+      return d.keys().hasOnly(['currency','budget','accts','cats','cb','banks','mb','yb'])
+        && (!('currency' in d) || (d.currency is string && d.currency.matches('^[A-Z]{3}$')))
+        && (!('budget' in d) || d.budget == null || (d.budget is number && d.budget > 0 && d.budget < 1000000000000))
+        && (!('accts' in d) || (d.accts is list && d.accts.size() >= 1 && d.accts.size() <= 60))
+        && (!('banks' in d) || (d.banks is list && d.banks.size() >= 1 && d.banks.size() <= 12))
+        && (!('cats' in d) || (d.cats is list && d.cats.size() <= 60))
+        && (!('cb' in d) || (d.cb is map && d.cb.size() <= 80))
+        && (!('mb' in d) || (d.mb is map && d.mb.size() <= 400))   // { 'YYYY-MM': budget } a month's own budget
+        && (!('yb' in d) || (d.yb is map && d.yb.size() <= 60));   // { 'YYYY': budget } yearly budget
+    }
+
+    // Lifetime goal: users/{uid}/life/{id}
+    // ms = milestones [{ id, n, d, at }] (at = when ticked), done = when achieved (null = not yet), order = priority (0 = top)
+    function validLife(d) {
+      return d.keys().hasOnly(['name','icon','cat','why','due','ms','done','createdAt','order'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 60
+        && d.icon is string && d.icon.size() <= 16
+        && d.cat is string && d.cat.size() > 0 && d.cat.size() <= 24   // built-in or your own area (lcfg/settings)
+        && d.why is string && d.why.size() <= 200
+        && d.due is string && (d.due == '' || isDate(d.due))
+        && d.ms is list && d.ms.size() <= 50
+        && (d.done == null || d.done is int)
+        && d.createdAt is int
+        && (!('order' in d) || (d.order is int && d.order >= 0 && d.order < 1000));
+    }
+
+    // Lifetime settings: users/{uid}/lcfg/settings  (cats = your own areas [{n,e}], hide = hidden built-in areas, def = default area)
+    function validLifeCfg(d) {
+      return d.keys().hasOnly(['cats','hide','def'])
+        && (!('cats' in d) || (d.cats is list && d.cats.size() <= 40))
+        && (!('hide' in d) || (d.hide is list && d.hide.size() <= 8))
+        && (!('def' in d) || (d.def is string && d.def.size() <= 24));
+    }
+
+    // Win (achievements journal): users/{uid}/wins/{id}  (gid = the lifetime goal it came from)
+    function validWin(d) {
+      return d.keys().hasOnly(['title','icon','date','note','gid','createdAt'])
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 80
+        && d.icon is string && d.icon.size() <= 16
+        && isDate(d.date)
+        && d.note is string && d.note.size() <= 200
+        && optStr(d, 'gid', 40)
+        && d.createdAt is int;
+    }
+
+    // Project & Business record: users/{uid}/pm/{kind_id}  (or 'meta')
+    // k = kind code, j = the record as JSON text (rich notes and diagrams nest too deeply for maps), s = sort key
+    function validPm(d) {
+      return d.keys().hasOnly(['k','j','s'])
+        && d.k in ['meta','pe','pr','t','tm','b','n','dg','m','k','l','a']
+        && d.j is string && d.j.size() >= 2 && d.j.size() <= 900000
+        && d.s is number;
+    }
+
+    // Notification settings: users/{uid}/notify/settings  (times are the phone's local HH:MM in time zone tz)
+    function isHm(s){ return s is string && s.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$'); }
+    // Notifications: users/{uid}/notify/settings = { v:2, tz, r, f, l, p }, one block per area
+    // (r Daily Routine, f Finance, l Lifetime Goals, p Project & Business). Keep in step with NT_AREAS in index.html.
+    function ntBase(m, ks){
+      return m is map && m.keys().hasOnly(ks) && m.keys().hasAll(ks)
+        && m.on is bool && isHm(m.at)
+        && m.days is list && m.days.size() <= 7 && m.days.hasOnly([0, 1, 2, 3, 4, 5, 6]);
+    }
+    function validNotify(d){
+      return d.keys().hasOnly(['v','tz','r','f','l','p','s','g']) && d.keys().hasAll(['v','tz','r','f','l','p'])
+        && d.v == 2 && d.tz is string && d.tz.size() > 0 && d.tz.size() <= 64
+        && ntBase(d.r, ['on','at','days','list','sum','mode','hab','ct']) && d.r.list is bool && d.r.sum is bool
+          && d.r.mode in ['start', 'custom'] && d.r.hab is list && d.r.hab.size() <= 200 && d.r.ct is map && d.r.ct.size() <= 200
+        && ntBase(d.f, ['on','at','days','bills','pend','sum','rep','budget','bm','by','bc','lv','pace','ahead'])
+          && d.f.bills is bool && d.f.pend is bool && d.f.sum is bool && d.f.rep is bool && d.f.ahead in [0, 1, 3, 7]
+          && d.f.budget is bool && d.f.bm is bool && d.f.by is bool && d.f.bc is bool && d.f.pace is bool
+          && d.f.lv is list && d.f.lv.size() >= 1 && d.f.lv.size() <= 4 && d.f.lv.hasOnly([50, 80, 90, 100])
+        && ntBase(d.l, ['on','at','days','ms','goals','ahead'])
+          && d.l.ms is bool && d.l.goals is bool && d.l.ahead in [1, 3, 7, 14]
+        && ntBase(d.p, ['on','at','days','due','late','ahead'])
+          && d.p.due is bool && d.p.late is bool && d.p.ahead in [0, 1, 2, 3]
+        && (!('s' in d) || (ntBase(d.s, ['on','at','days','goal','streak','idle','ahead'])
+          && d.s.goal is bool && d.s.streak is bool && d.s.idle is bool && d.s.ahead in [3, 5, 7, 14]))
+        && (!('g' in d) || (ntBase(d.g, ['on','at','days','outfit','event','hair','prod','ahead'])
+          && d.g.outfit is bool && d.g.event is bool && d.g.hair is bool && d.g.prod is bool && d.g.ahead in [0, 1, 2, 3]));
+    }
+    // Style & Grooming: users/{uid}/style/{docId} = { k: kind, j: the record as JSON text } (photos are data URLs inside j)
+    function validStyle(d) {
+      return d.keys().hasOnly(['k','j']) && d.keys().hasAll(['k','j'])
+        && d.k in ['it','cb','lg','pl','ev','hc','bb','pr','wl','av','cfg']
+        && d.j is string && d.j.size() >= 2 && d.j.size() <= 900000;
+    }
+    // Skill Up: users/{uid}/skills/{id}  (ms = roadmap milestones [{ id, n, h, d }], lg = linked lifetime goal id)
+    function validSkill(d) {
+      return d.keys().hasOnly(['name','icon','cat','lvl','st','wk','why','ms','lg','createdAt'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 40
+        && d.icon is string && d.icon.size() <= 16
+        && d.cat in ['Tech','Language','Creative','Career','Fitness','Life skills']
+        && d.lvl is int && d.lvl >= 0 && d.lvl <= 3
+        && d.st in ['active','paused','mastered','wish']
+        && d.wk is number && d.wk >= 0 && d.wk <= 100
+        && d.why is string && d.why.size() <= 300
+        && d.ms is list && d.ms.size() <= 60
+        && (!('lg' in d) || (d.lg is string && d.lg.size() <= 64))
+        && d.createdAt is int;
+    }
+    // Skill Up: users/{uid}/sessions/{id}  (one study session or break)
+    function validSess(d) {
+      return d.keys().hasOnly(['sid','type','date','at','min','focus','res','note','createdAt'])
+        && d.sid is string && d.sid.size() > 0 && d.sid.size() <= 64
+        && d.type in ['practice','course','reading','revision','project','break']
+        && d.date is string && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && d.at is string && d.at.matches('^[0-2][0-9]:[0-5][0-9]$')
+        && d.min is int && d.min >= 1 && d.min <= 720
+        && d.focus is int && d.focus >= 0 && d.focus <= 5
+        && d.res is string && d.res.size() <= 80
+        && d.note is string && d.note.size() <= 300
+        && d.createdAt is int;
+    }
+    // Skill Up settings: users/{uid}/scfg/settings  (minutes)
+    function validScfg(d) {
+      return d.keys().hasOnly(['goal','min','pomo','brk'])
+        && (!('goal' in d) || (d.goal is int && d.goal >= 5 && d.goal <= 720))
+        && (!('min' in d) || (d.min is int && d.min >= 1 && d.min <= 240))
+        && (!('pomo' in d) || (d.pomo is int && d.pomo >= 5 && d.pomo <= 180))
+        && (!('brk' in d) || (d.brk is int && d.brk >= 1 && d.brk <= 60));
+    }
+    // Push device: users/{uid}/devices/{sha256 of token}  (token = Firebase Cloud Messaging address)
+    function validDevice(d){
+      return d.keys().hasOnly(['token','ua','at'])
+        && d.token is string && d.token.size() > 0 && d.token.size() <= 4096
+        && d.ua is string && d.ua.size() <= 200
+        && d.at is int;
+    }
+
+    // Profile document: users/{uid}
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validProfile(request.resource.data);
+
+      // Habits: users/{uid}/habits/{habitId}
+      match /habits/{habitId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && habitId.size() <= 40
+          && validHabit(request.resource.data);
+      }
+
+      // Monthly ticks: users/{uid}/months/{YYYY-MM}  ->  { ticks: { habitId: { day: 0|1 } } }
+      match /months/{ym} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && ym.matches('^[0-9]{4}-[0-9]{2}$')
+          && request.resource.data.keys().hasOnly(['ticks'])
+          && request.resource.data.ticks is map
+          && request.resource.data.ticks.size() <= 200;
+      }
+
+      match /txns/{txId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && txId.size() <= 40
+          && validTx(request.resource.data);
+      }
+
+      match /recur/{rid} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && rid.size() <= 40
+          && validRecur(request.resource.data);
+      }
+
+      match /goals/{gid} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && gid.size() <= 40
+          && validGoal(request.resource.data);
+      }
+
+      match /life/{lid} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && lid.size() <= 40
+          && validLife(request.resource.data);
+      }
+
+      match /style/{gid} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && gid.matches('^(av|cfg|[a-z]{2,3}_[A-Za-z0-9-]{1,64})$')
+          && validStyle(request.resource.data)
+          && (gid == request.resource.data.k || gid.split('_')[0] == request.resource.data.k);
+      }
+      match /skills/{sid} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && sid.size() <= 64 && validSkill(request.resource.data);
+      }
+      match /sessions/{xid} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && xid.size() <= 64 && validSess(request.resource.data);
+      }
+      match /scfg/{docId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && docId == 'settings' && validScfg(request.resource.data);
+      }
+
+      match /wins/{wid} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && wid.size() <= 41
+          && validWin(request.resource.data);
+      }
+
+      match /lcfg/{docId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && docId == 'settings'
+          && validLifeCfg(request.resource.data);
+      }
+
+      match /pm/{pmId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && pmId.matches('^(meta|[a-z]{1,2}_[A-Za-z0-9-]{1,64})$')
+          && validPm(request.resource.data);
+      }
+
+      // notify/settings is the user's; notify/log is written only by the notifier (Admin SDK, bypasses rules)
+      match /notify/{docId} {
+        allow read: if isOwner(uid);
+        allow delete: if isOwner(uid) && docId == 'settings';
+        allow create, update: if isOwner(uid)
+          && docId == 'settings'
+          && validNotify(request.resource.data);
+      }
+
+      match /devices/{did} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && did.matches('^[a-f0-9]{64}$')
+          && validDevice(request.resource.data);
+      }
+
+      match /fin/{docId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && docId == 'settings'
+          && validFin(request.resource.data);
+      }
+    }
+    // Everything else is denied by default.
+  }
+}

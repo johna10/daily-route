@@ -1,0 +1,9 @@
+{
+  "name": "daily-route-notifier",
+  "private": true,
+  "type": "module",
+  "description": "Sends Daily Route push notifications from GitHub Actions (free).",
+  "scripts": { "send": "node send.mjs", "dry": "node send.mjs --dry", "test": "node send.mjs --test" },
+  "dependencies": { "firebase-admin": "^12.7.0" },
+  "engines": { "node": ">=18" }
+}

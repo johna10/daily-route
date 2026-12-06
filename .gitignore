@@ -1,0 +1,23 @@
+# never commit the Firebase service-account key (it goes in a GitHub secret)
+*firebase-adminsdk*.json
+service-account*.json
+serviceAccount*.json
+notifier/node_modules/
+.firebase/
+firebase-debug.log
+chrome-prof-*/
+videos/
+*.mp4
+.idea/
+
+# personal files that must never go to GitHub (the app only needs public/assets/*)
+Alan.png
+*.xlsx
+/img.png
+/mobile.png
+/mid-*.png
+main.py
+# Gemini / any other keys, and local env files
+.env
+.env.*
+*.key
