@@ -57,7 +57,8 @@ CAMERA: portrait orientation, camera at chest height with an 85 mm lens, sharp f
 }
 // one try-on pass: dress the avatar in this group of garments
 export function tryPrompt(group, nImg){
-  const what = group.items.map((it, i) => `${it.img ? `image ${i + 2}` : 'described'}: ${garmentText(it)}`).join('; ');
+  let n = 1;   // image numbers follow only the garments that have a photo (run.mjs sends them in this order)
+  const what = group.items.map(it => `${it.img ? `image ${++n}` : 'described'}: ${garmentText(it)}`).join('; ');
   const where = { onepiece:'as a complete outfit (one piece covering the top and the bottom)', bottom:'on the lower body, replacing the current trousers', top:'on the upper body, replacing the current top',
     outer:'as an outer layer worn open over the current top', shoes:'on the feet, replacing the current footwear (keep any accessories natural and small)' }[group.slot];
   return `Image 1 is a full-length studio photo of a person. ${nImg > 1 ? 'The other images show garments.' : ''} Dress the person in image 1 in these garments ${where}: ${what}.
