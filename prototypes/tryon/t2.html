@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#888">
+<div id="o" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start"></div>
+<script type="module">
+import { loadImg, cv } from './base.js';
+import { cutGarment, extendCut, topLandmarks, isnetAlpha, cutFromAlpha } from './garment.js';
+const out = {};
+for(const name of ['white', 'plaid']){
+  const src = await loadImg(`ph/${name}.jpg`, 1000);
+  const A = await isnetAlpha(src); let G = cutFromAlpha(src, A.al); G = extendCut(G, w => w * 1.55); G.ms = A.ms;
+  const lm = topLandmarks(G); out[name] = { ms: G.ms, checker: G.bg.checker, cell: +G.bg.cell.toFixed(2), cut: G.cut, period: G.period, size: [G.W, G.H],
+    lm: Object.fromEntries(Object.entries(lm).filter(([k]) => !['L', 'R'].includes(k)).map(([k, v]) => [k, v && v.map ? v.map(Math.round) : v && v.o ? { o: v.o.map(Math.round), i: v.i.map(Math.round) } : typeof v === 'number' ? Math.round(v) : v])) };
+  const v = cv(G.W, G.H), x = v.getContext('2d'); x.fillStyle = '#3a6'; x.fillRect(0, 0, G.W, G.H); x.drawImage(G.c, 0, 0);
+  const dot = (p, c, t) => { if(!p) return; x.fillStyle = c; x.beginPath(); x.arc(p[0], p[1], 6, 0, 7); x.fill(); x.font = '14px sans-serif'; x.fillText(t, p[0] + 7, p[1] - 6); };
+  dot(lm.tipL, '#f00', 'tip'); dot(lm.tipR, '#f00', 'tip'); dot(lm.armL, '#00f', 'pit'); dot(lm.armR, '#00f', 'pit'); dot(lm.nL, '#f0f', 'n'); dot(lm.nR, '#f0f', 'n');
+  dot([lm.cx, lm.vY], '#ff0', 'V'); dot([lm.cx, lm.hemY], '#0ff', 'hem'); if(lm.cuffL){ dot(lm.cuffL.o, '#f80', 'co'); dot(lm.cuffL.i, '#f80', 'ci'); } if(lm.cuffR){ dot(lm.cuffR.o, '#f80', 'co'); dot(lm.cuffR.i, '#f80', 'ci'); }
+  v.style.height = '520px'; document.getElementById('o').append(v);
+}
+window.DONE = out;
+</script>

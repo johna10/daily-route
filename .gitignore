@@ -25,3 +25,11 @@ main.py
 # avatar generator dependencies
 avatar/node_modules/
 avatar/out/
+test-photos/
+test_photos/
+prototypes/tryon/ph/
+prototypes/tryon/mp/
+prototypes/tryon/ort/
+prototypes/tryon/vendor
+prototypes/tryon/isnet.onnx
+prototypes/tryon/*.tgz

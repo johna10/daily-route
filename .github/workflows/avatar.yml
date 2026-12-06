@@ -3,10 +3,12 @@
 # installed and run only when someone is waiting for an avatar or a try-on, or a morning outfit render is due.
 # Needs two repository secrets: FIREBASE_SERVICE_ACCOUNT and GEMINI_API_KEY.
 # Optional repository variables: GEMINI_IMAGE_MODEL, AV_DAY, TRY_DAY, AV_MIN_SIM, AV_TRY_SIM.
+# ON HOLD (2026-12-06): the Gemini key has no image quota without billing, and the app has G_AI_GEN = false.
+# To turn it back on, put the schedule back:
+#   schedule:
+#     - cron: '*/5 * * * *'
 name: Avatar generator
 on:
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
 concurrency:
   group: avatar

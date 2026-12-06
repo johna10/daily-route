@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#eee">
+<div id="o" style="display:flex;gap:6px;align-items:flex-start"></div>
+<script type="module">
+import { analyseBase, loadImg, cv } from './base.js';
+import { extendCut, topLandmarks, isnetAlpha, cutFromAlpha } from './garment.js';
+import { fitTop, compose, bodyLandmarks } from './fit.js';
+try{
+  const B = await analyseBase('ph/base.jpg'), show = (c, h = 800) => { c.style.height = h + 'px'; document.getElementById('o').append(c); };
+  // the person alone on the studio backdrop (no new clothes) for comparison
+  const res = {}; show(B.c);
+  for(const name of ['white', 'plaid']){
+    const src = await loadImg(`ph/${name}.jpg`, 1000), A = await isnetAlpha(src); let G = cutFromAlpha(src, A.al); G = extendCut(G, w => w * 1.55);
+    const lm = topLandmarks(G), F = fitTop(B, G, lm, { tuck: true }), out = compose(B, F); show(out); res[name] = out.toDataURL('image/png').length;
+  }
+  const b = bodyLandmarks(B); window.DONE = { ok: true, b: { tipL: b.tipL.map(Math.round), tipR: b.tipR.map(Math.round), chin: b.chin, collarY: Math.round(b.collarY), neckW: Math.round(b.neckW), waistY: Math.round(b.waistY), waist: b.waist.map(Math.round) } };
+}catch(e){ window.DONE = { err: String(e && e.stack || e).slice(0, 800) }; }
+</script>

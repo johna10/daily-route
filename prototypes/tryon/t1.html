@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#222">
+<div id="o" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+<script type="module">
+import { analyseBase, cv } from './base.js';
+const B = await analyseBase('ph/base.jpg'); window.B = B;
+const { c, kp, seg } = B, W = seg.W, H = seg.H;
+// view 1: classes coloured
+const v = cv(W, H), x = v.getContext('2d'); x.drawImage(c, 0, 0); const d = x.getImageData(0, 0, W, H);
+const col = [[0,0,0],[160,60,255],[255,150,80],[255,220,0],[0,200,255],[0,255,100]];
+for(let i = 0; i < W * H; i++){ let r = 0, g = 0, b = 0; for(let k = 1; k < 6; k++){ r += col[k][0] * seg.P[k][i]; g += col[k][1] * seg.P[k][i]; b += col[k][2] * seg.P[k][i]; }
+  const f = seg.fg[i]; d.data[i * 4] = d.data[i * 4] * .35 + r * .65 * f; d.data[i * 4 + 1] = d.data[i * 4 + 1] * .35 + g * .65 * f; d.data[i * 4 + 2] = d.data[i * 4 + 2] * .35 + b * .65 * f; }
+x.putImageData(d, 0, 0);
+x.fillStyle = '#f00'; x.font = '18px sans-serif';
+for(const [k, p] of Object.entries(kp)){ x.beginPath(); x.arc(p.x, p.y, 7, 0, 7); x.fill(); x.fillText(k + ' ' + p.s.toFixed(2), p.x + 9, p.y + 5); }
+// view 2: cut-out on studio grey
+const s = cv(W, H), y = s.getContext('2d'), gr = y.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#E6E6E6'); gr.addColorStop(1, '#D9D9D9'); y.fillStyle = gr; y.fillRect(0, 0, W, H);
+const p = cv(W, H), z = p.getContext('2d'); z.drawImage(c, 0, 0); const e = z.getImageData(0, 0, W, H); for(let i = 0; i < W * H; i++) e.data[i * 4 + 3] = Math.round(255 * Math.min(1, Math.max(0, (seg.fg[i] - .15) / .7))); z.putImageData(e, 0, 0); y.drawImage(p, 0, 0);
+for(const el of [v, s]){ el.style.height = '820px'; document.getElementById('o').append(el); }
+window.DONE = { kp: Object.fromEntries(Object.entries(kp).map(([k, p]) => [k, [Math.round(p.x), Math.round(p.y), +p.s.toFixed(2)]])), size: [W, H], ms: B.ms };
+</script>
