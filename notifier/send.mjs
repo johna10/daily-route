@@ -417,7 +417,7 @@ async function runUser(uref){
   const devices = (await uref.collection('devices').get()).docs.map(d => ({ id:d.id, ...d.data() })).filter(d => d.token);
   if(!devices.length) return;
   console.log(`user ${uref.id.slice(0, 6)}…: ${devices.length} device(s), ${set.tz}`);
-  if(TEST) return send(uref, devices, [{ title:'🔔 Test from Daily Route', body:'Scheduled notifications are working.', tag:'test', url:'/#hub' }]);
+  if(TEST) return send(uref, devices, [{ title:'🔔 Test from Daily Route', body:`Scheduled notifications are working. Sent at ${localNow(set.tz || 'UTC').time} — if you see this later, your phone held it back.`, tag:'test', url:'/#hub' }]);
 
   const now = localNow(set.tz || 'UTC'), t = mins(now.time), wd = kDate(now.date).getUTCDay();
   const logRef = uref.collection('notify').doc('log'), log = (await logRef.get()).data() || {};
