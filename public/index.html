@@ -4278,7 +4278,7 @@ $('#profSheet').addEventListener('click', e => { if(e.target.id === 'profSheet' 
      each { on, at:'HH:MM', days:[0-6], ...its own options }. Old single-sheet docs are converted by ntSet().
    users/{uid}/devices/{sha256(token)} = { token, ua, at }
    users/{uid}/notify/log = what the notifier already sent (written only by the notifier) */
-const VAPID_KEY = ''; // Firebase console → Project settings → Cloud Messaging → Web Push certificates → "Key pair" (public, safe to publish)
+const VAPID_KEY = 'BLeGf8b5YMlahBt9_gjBqZ2FzdyNFJ7aUf38-atSkoODNsGztH2lEJA7kXorppUR9yuHGNzDX0yVslkfBGIHJPs'; // Firebase console → Project settings → Cloud Messaging → Web Push certificates → "Key pair" (public, safe to publish)
 const NT_ALL = [0, 1, 2, 3, 4, 5, 6];   // days of the week, 0 = Sunday (weeks run Sun–Sat)
 // One block of settings per area. Each area's Notifications sheet edits only its own block.
 // Keep the option keys, defaults and `ahead` choices in step with validNotify (firestore.rules) and notifier/send.mjs.
