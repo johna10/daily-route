@@ -3047,6 +3047,73 @@ select.gz-in{-webkit-appearance:none;appearance:none;background-image:url("data:
 .hubcard.style .gzh{position:absolute;right:14px;top:14px;bottom:70px;width:30%;display:flex;justify-content:center;z-index:-1;pointer-events:none}
 .hubcard.style .gzh .gz-av{width:auto;height:100%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.16))}
 .hubcard.style h2,.hubcard.style p,.hubcard.style .hs>div{max-width:64%}
+/* photo avatar: checks, generating, review, versions, renders */
+.gz-2.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gz-chk{list-style:none;margin:2px 0 4px;padding:0;display:flex;flex-direction:column;gap:5px;width:100%}
+.gz-chk li{display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.35}
+.gz-chk li .i,.gz-chk li>svg{width:16px;height:16px;padding:2px;border-radius:50%;flex:none;margin-top:-1px}
+.gz-chk li.o{color:#3A3A3C}.gz-chk li.o>svg{background:#E8F7EC;color:#1E7B3A}
+.gz-chk li.b{color:#B3261E;font-weight:500}.gz-chk li.b>svg{background:#FFE9E7;color:#C1271B}
+.gz-chk li.w{color:#6E4A00;font-weight:500}
+.gz-chk li .wi{width:16px;height:16px;border-radius:50%;background:#FFF3DB;color:#8A5A00;font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none;margin-top:-1px}
+.gz-phcard.bad{box-shadow:inset 0 0 0 1.5px #F3C9C6}
+.gz-phcard .gz-row2{margin-top:auto}
+.gz-saved{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#1E7B3A;background:#fff;padding:6px 10px;border-radius:99px;z-index:1}
+.gz-guide .gz-skel{position:absolute;inset:0;border-radius:0;aspect-ratio:auto}
+.gz-genfig.ai{align-items:center;justify-content:center;background:radial-gradient(60% 50% at 50% 40%,#F0F0F0,rgba(240,240,240,0) 70%),linear-gradient(#E6E6E6,#D9D9D9)}
+.gz-genfig.ai::after{display:none}
+.gz-sil{height:86%;color:#C9C9CC;animation:gzPulse 2.2s ease-in-out infinite}
+.gz-genfig.fail .gz-sil{animation:none;color:#D5D5D8}
+@keyframes gzPulse{0%,100%{opacity:.55;transform:scale(.985)}50%{opacity:1;transform:scale(1)}}
+.gz-scan{position:absolute;left:0;right:0;height:38%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));animation:gzScan2 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes gzScan2{0%{top:-40%}100%{top:105%}}
+.gz-gen b{font-size:16px;font-weight:600;min-height:1.3em}
+.gz-gen small{text-align:center;max-width:380px;line-height:1.5}
+.gz-gst{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#3A3A3C;background:#fff;border-radius:99px;padding:6px 12px;box-shadow:inset 0 0 0 1px var(--gz-line);font-variant-numeric:tabular-nums}
+.gz-gst i{width:8px;height:8px;border-radius:50%;background:#1C1C1E;animation:gzPulse 1.4s ease-in-out infinite}
+.gz-review.ai{display:flex;flex-direction:column;gap:12px}
+.gz-review.ai .gz-seg{align-self:center}
+.gz-stage.ai{display:grid;place-items:center}
+.gz-review .gz-stage.ai>img{height:100%;width:auto;max-width:100%;object-fit:contain;animation:gzIn .4s ease both}
+.gz-review .gz-stage.ai>.gz-skel{width:60%;height:90%;border-radius:22px;aspect-ratio:auto}
+.gz-cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;height:100%;padding:10px}
+.gz-cmp figure{margin:0;display:flex;flex-direction:column;gap:6px;min-height:0}
+.gz-cmp img,.gz-cmp .gz-skel{flex:1;min-height:0;width:100%;object-fit:cover;border-radius:18px;background:#fff;aspect-ratio:auto}
+.gz-cmp figure:last-child img{object-fit:contain;background:none}
+.gz-cmp figcaption{font-size:12px;font-weight:600;text-align:center;color:#3A3A3C}
+.gz-vars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gz-vars button{position:relative;aspect-ratio:2/3;border-radius:16px;overflow:hidden;background:linear-gradient(#E6E6E6,#D9D9D9);box-shadow:inset 0 0 0 1px #fff;transition:transform .2s,box-shadow .2s}
+.gz-vars button.on{box-shadow:0 0 0 2px #1C1C1E;transform:translateY(-2px)}
+.gz-vars img{width:100%;height:100%;object-fit:cover}
+.gz-vars .gz-skel{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+.gz-vars small{position:absolute;left:6px;right:6px;bottom:6px;font-size:10.5px;font-weight:600;background:rgba(255,255,255,.9);border-radius:99px;padding:2px 6px;text-align:center}
+.gz-adj{background:#fff;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:inset 0 0 0 1px var(--gz-line);animation:gzIn .25s ease both}
+.gz-rng{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#3A3A3C}
+.gz-rng span{display:flex;justify-content:space-between}.gz-rng output{font-weight:500;color:var(--gz-ink2);font-variant-numeric:tabular-nums}
+.gz-rng input{width:100%;accent-color:#1C1C1E;height:24px}
+.gz-avst{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:12px 14px;text-align:left;box-shadow:inset 0 0 0 1px var(--gz-line);width:100%}
+.gz-avst>span:not(.dot){flex:1;min-width:0;display:flex;flex-direction:column}.gz-avst b{font-size:14px;font-weight:600}.gz-avst small{font-size:12px;color:var(--gz-ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gz-avst .dot{width:10px;height:10px;border-radius:50%;background:#1C1C1E;flex:none;animation:gzPulse 1.4s ease-in-out infinite}
+.gz-avst.ok .dot{background:#34C759;animation:none}.gz-avst.bad .dot{background:#FF3B30;animation:none}
+.gz-vers{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}.gz-vers::-webkit-scrollbar{display:none}
+.gz-vers button{position:relative;flex:none;width:64px;height:96px;border-radius:14px;overflow:hidden;background:linear-gradient(#E6E6E6,#D9D9D9);box-shadow:inset 0 0 0 1px #fff}
+.gz-vers button.on{box-shadow:0 0 0 2px #1C1C1E}
+.gz-vers img{width:100%;height:100%;object-fit:contain}
+.gz-vers button.il{padding:4px 10px}.gz-vers .gz-av{width:100%;height:100%}
+.gz-vers .gz-skel{position:absolute;inset:0;border-radius:0;aspect-ratio:auto}
+.gz-lim{font-size:11.5px;color:var(--gz-ink2)}
+.gz-fstack{display:flex;flex-direction:column;gap:8px;width:100%}.gz-fstack .gz-btn{width:100%;flex:none}
+.gz-rbtn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
+.gz-rbtn:active{transform:translateX(-50%) scale(.97)}
+.gz-rst{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.9);border-radius:99px;padding:8px 14px;font-size:12.5px;font-weight:600;white-space:nowrap;box-shadow:0 8px 20px -10px rgba(0,0,0,.3)}
+.gz-rst i{width:8px;height:8px;border-radius:50%;background:#1C1C1E;animation:gzPulse 1.4s ease-in-out infinite}
+.gz-av.ai{filter:none}
+.gz-fig .gz-av.ai{filter:drop-shadow(0 14px 18px rgba(0,0,0,.12))}
+/* a finished try-on is a whole studio photo: fade its edges into the stage so its backdrop never shows as a box */
+.gz-fig .gz-av.photo{filter:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
+.gz-av.gz-rend{animation:gzRend 1.8s ease-in-out infinite}
+@keyframes gzRend{0%,100%{opacity:1}50%{opacity:.72}}
+@media(prefers-reduced-motion:reduce){.gz-sil,.gz-scan,.gz-gst i,.gz-avst .dot,.gz-rst i,.gz-av.gz-rend{animation:none}}
 /* notifications sheet in this area */
 body.sty #ntSheet{--nt-bg:#F4F4F5;--nt-card:#FFFFFF;--nt-line:#E2E2E2;--nt-ink:#111111;--nt-ink2:#3A3A3C;--nt-mut:#8E8E93;--nt-acc:#1C1C1E;--nt-btn:#1C1C1E;--nt-btn-ink:#FFFFFF;--nt-btn-sh:none;--nt-l:#111111;--nt-off:#D5D5D8;--nt-on:#1C1C1E;--nt-ring:#1C1C1E;--nt-ic:#EEEEEE;--nt-ok:#E8F7EC;--nt-okc:#1E7B3A;--nt-bad:#FFE9E7;--nt-badc:#C1271B;color-scheme:light}
 </style>
@@ -3548,6 +3615,9 @@ const Cloud = {
       onSnapshot(doc(this.db,'users',this.uid,'scfg','settings'), s => { S.scfg = s.data() || {}; schedule(); }, e => console.warn('scfg', e));
       // Style & Grooming: one { k, j } document per record
       onSnapshot(collection(this.db,'users',this.uid,'style'), s => { S.G = gParse(s.docs.map(d => [d.id, d.data()])); S.gLoaded = true; schedule(); }, e => { console.warn('style', e); S.gLoaded = true; schedule(); });
+      // photo avatar: requests (small) and today's limits; the images themselves are fetched one by one when shown
+      onSnapshot(collection(this.db,'users',this.uid,'avjobs'), s => { S.gjobs = s.docs.map(d => ({ id:d.id, ...d.data() })); gAiJobsChanged(); schedule(); }, e => console.warn('avjobs', e));
+      onSnapshot(collection(this.db,'users',this.uid,'avlim'), s => { const t = new Date().toISOString().slice(0, 10); S.glim = s.docs.find(d => d.id === t)?.data() || {}; schedule(); }, e => console.warn('avlim', e));
       onSnapshot(doc(this.db,'users',this.uid,'notify','settings'), s => { S.notify = s.data() || {}; if(!this.ntOnce){ this.ntOnce = true; ntRefresh(); } }, e => console.warn('notify', e));
       // Project & Business: one document per record. An empty answer from the local cache isn't trusted
       // (a new device would start from scratch), so the first data must come from the server or a non-empty cache.
@@ -3632,6 +3702,16 @@ const Cloud = {
   // Style & Grooming
   styPut(k, r){ const j = gJson(r); if(j == null) return; gLocal(k, r); schedule(); this.fs.setDoc(this.ref('style', gDocId(k, r.id)), { k, j }).catch(this.fail('Save')); },
   styDel(k, id){ gLocal(k, id, true); schedule(); this.fs.deleteDoc(this.ref('style', gDocId(k, id))).catch(this.fail('Delete')); },
+  // photo avatar (made by avatar/run.mjs on GitHub Actions; see CLAUDE.md)
+  async avPhoto(k, d){ if(d) await this.fs.setDoc(this.ref('avph', k), { d, at: Date.now() }); else await this.fs.deleteDoc(this.ref('avph', k)); },
+  async avPhotoGet(k){ const s = await this.fs.getDoc(this.ref('avph', k)); return s.data()?.d || ''; },
+  avJob(d){ const id = uid6(); S.gjobs = [...(S.gjobs || []), { id, ...d }]; this.fs.setDoc(this.ref('avjobs', id), d).catch(this.fail('Save')); return id; },
+  async avImg(id){ const s = await this.fs.getDoc(this.ref('avimg', id)); return s.data()?.d || ''; },
+  avImgDel(ids){ for(const id of ids) if(id) this.fs.deleteDoc(this.ref('avimg', id)).catch(() => {}); },
+  async avWipe(imgs, jobs){
+    const del = r => this.fs.deleteDoc(r).catch(e => console.warn('wipe', e));
+    await Promise.all([...['face', 'body', 'head'].map(k => del(this.ref('avph', k))), ...imgs.map(id => del(this.ref('avimg', id))), ...jobs.map(id => del(this.ref('avjobs', id)))]);
+  },
   // Project & Business documents: sets = [[docId, {k,j,s}]], dels = [docId]. The listener sees our own writes at once.
   pmWrite(sets, dels){
     const ops = [...sets.map(([id, v]) => b => b.set(this.ref('pm', id), v)), ...dels.map(id => b => b.delete(this.ref('pm', id)))];
@@ -9547,7 +9627,7 @@ function gLocal(k, rec, del){
   else { const id = del ? rec : rec.id; S.G[k] = [...S.G[k].filter(x => x.id !== id), ...(del ? [] : [rec])]; }
 }
 const gJson = r => { const j = JSON.stringify(r); if(j.length > 890000){ toast('That is too big to save — try a smaller photo'); return null; } return j; };
-Object.assign(S, { G: gEmpty(), gLoaded:false, gseg:'clothes', gcat:'all', gq:'', gsrch:false, gday:null, glock:false, gocc:null,
+Object.assign(S, { G: gEmpty(), gLoaded:false, gjobs:[], glim:{}, gseg:'clothes', gcat:'all', gq:'', gsrch:false, gday:null, glock:false, gocc:null,
   gtry:{ items:[], cat:'top', f:{ col:'', occ:'', fav:false }, cb:null, wl:null, fopen:false }, ggs:'hair', glen:'all', ghair:null, gbeard:null,
   gcf:{ f:'all', occ:'', seas:'' }, gcal:{ y:T0.y, m:T0.m } });
 
@@ -9718,12 +9798,13 @@ function gBody(av){
   const h = +av.h || (w ? 162 : 175), kg = +av.w || (w ? 58 : 72), bmi = kg / (h / 100) ** 2;
   const g = Math.max(.86, Math.min(1.32, 1 + (bmi - 22) * .028));
   const T = { slim:[.93,.92,.95], regular:[1,1,1], athletic:[1.1,.95,.98], broad:[1.16,1.08,1.04], curvy:[.97,1.02,1.15] }[av.body] || [1,1,1];
-  const Sh = (w ? 30 : 35) * T[0] * (.62 + .38 * g);
-  return { w, S:Sh, C:Sh - (w ? 2.5 : 4.5), W:(w ? 20.5 : 24.5) * T[1] * g, H:(w ? 30 : 28.5) * T[2] * g, g, e:{ fitted:1, regular:2.5, relaxed:4.5 }[av.fit] ?? 2.5, h };
+  // true-to-life widths: shoulders ≈ ¼ of the height (the head is drawn at ≈ 1/7.5 of it)
+  const Sh = (w ? 34 : 40) * T[0] * (.62 + .38 * g);
+  return { w, S:Sh, C:Sh - (w ? 3 : 5), W:(w ? 23 : 27.5) * T[1] * g, H:(w ? 33.5 : 31.5) * T[2] * g, g, e:{ fitted:1, regular:2.5, relaxed:4.5 }[av.fit] ?? 2.5, h };
 }
 // leg centre line + half width at height y (sx = -1 left, +1 right)
 const gLegC = (B, sx, y) => 100 + sx * (B.H * .5 + (14 - B.H * .5) * Math.max(0, Math.min(1, (y - 205) / 187)));
-const gLegW = (B, y) => { const t = [[205, B.H * .5 + 2], [250, B.H * .42 + 1.5], [300, 9.5 * B.g ** .5], [350, 8], [392, 6]];
+const gLegW = (B, y) => { const t = [[205, B.H * .5 + 2.5], [250, B.H * .47 + 2.5], [300, 12 * B.g ** .5], [350, 10.4 * B.g ** .3], [392, 6.8]];
   for(let i = 1; i < t.length; i++) if(y <= t[i][0]){ const [y0, a] = t[i - 1], [y1, b] = t[i]; return a + (b - a) * (y - y0) / (y1 - y0); } return 6; };
 function gLeg(B, sx, y0, y1, e = 0){
   const ys = [y0, (y0 + y1) / 2, y1].concat(y1 > 300 && y0 < 300 ? [300] : []).sort((a, b) => a - b), out = [], inn = [];
@@ -9731,9 +9812,10 @@ function gLeg(B, sx, y0, y1, e = 0){
   return [...out, ...inn.reverse()];
 }
 function gArm(B, sx, endY = 222, e = 0){
-  const o = B.S + 6 + 2 * B.g + e, at = y => (y - 96) / (222 - 96);
+  const o = B.S + 9.5 + 3 * B.g + e, at = y => (y - 96) / (222 - 96);
   const ox = y => 100 + sx * (B.S + 1 + e + (o - B.S - 1 - e) * Math.min(1, at(y) * 1.3)), ix = y => 100 + sx * (B.C - 1.5 - e * .3 + (B.S - 1 - (B.C - 1.5)) * at(y));
-  return [[100 + sx * (B.S - 3), 88], [100 + sx * (B.S + 1 + e), 94], [ox(158), 158], [ox(endY), endY], [ix(endY) + sx * 1.5, endY + .5], [ix(158), 158], [100 + sx * (B.C - 1 - e * .3), 122]];
+  const el = endY > 162;   // short sleeves end above the elbow: no elbow point, or the outline folds back on itself
+  return [[100 + sx * (B.S - 3), 88], [100 + sx * (B.S + 1 + e), 94], ...(el ? [[ox(158), 158]] : []), [ox(endY), endY], [ix(endY) + sx * 1.5, endY + .5], ...(el ? [[ix(158), 158]] : []), [100 + sx * (B.C - 1 - e * .3), 122]];
 }
 function gTorso(B, e, hem, flare = 0){
   const L = x => 100 - x, R = x => 100 + x, low = hem > 210 ? [[L(B.H + e + flare), hem], [L(B.H + e + flare), hem], [R(B.H + e + flare), hem], [R(B.H + e + flare), hem]] : [[L(B.H + e - 1), hem], [R(B.H + e - 1), hem]];
@@ -9792,46 +9874,62 @@ const G_BEARD = [
 ];
 const gHairOf = id => G_HAIR.find(h => h[0] === id);
 // the avatar. o = { items:[item objects], av, crop:'full'|'head', hair, beard, noFace, cls }
+// relaxed hand (wrist at 0,0, hanging down, palm towards the body) and a bare foot seen from the front (ankle at 0,0)
+const G_HANDP = 'M-3,0C-3.4,5 -4,9 -3.8,13C-3.6,17 -2.6,21 -.6,22.2C1.2,23.2 3,22 3.8,19.6C4.6,16.8 4.8,12 4.6,8.5C4.4,5 3.8,2 3.4,0Z';
+const G_THUMBP = 'M-3.3,5.5C-5.6,8 -6.3,12.2 -5.1,15C-4.4,16.5 -2.9,16.1 -2.6,14.6C-2.3,12 -2.1,9.5 -1.3,7.8Z';
+const G_FOOTP = 'M-4.2,0C-4.6,3 -5.4,6 -6.2,8.2C-6.9,10.1 -5.9,11.8 -3.7,11.9L4.5,11.9C6.7,11.9 7.7,10.4 7.1,8.6C6.5,6.6 5.3,3.2 4.6,0Z';
+const G_HEADK = 1.17;   // head scale (about the chin): ≈ 7.5 head-heights tall, true-to-life
 function gAvatar(o = {}){
+  // the photo avatar, when there is one (previews of a draft in the wizard and head crops always use the illustration)
+  if(o.av === undefined && !o.illus && !o.crop){ const v = gAiVer(); if(v){ const r = gAiFig(o, v); if(r) return r; } }
   const av = o.av !== undefined ? (o.av || {}) : (gAv() || {}), B = gBody(av), u = 'ga' + (++G_UID) + '-';
-  const skin = av.skin || G_SKIN[3][1], hairC = av.hairC || G_HAIRC[1][1], woman = B.w;
+  const woman = B.w, hairC = av.hairC || G_HAIRC[1][1];
   const items = (o.items || []).filter(Boolean), by = s => items.filter(i => gSlot(i) === s);
   const top = by('top')[0], bot = by('bottom')[0], shoes = by('shoes')[0], outer = by('outer')[0], full = top && gFull(top);
   const hair = gHairOf(o.hair || av.hair || (woman ? 'wlong' : 'side')), beard = G_BEARD.find(b => b[0] === (o.beard || av.beard || (woman ? 'clean' : 'stubble')));
-  const face = !o.noFace && av.face && av.useFace !== false;
+  // your own head and hair from the face photo (cut out on the device), blended at the neck — never a pasted oval
+  const head = !o.noFace && av.useFace !== false && av.head?.src ? av.head : null;
+  const own = head && gNear(...[1, 3, 5].map(n => parseInt(head.skin.slice(n, n + 2), 16)), G_SKIN)[1] === av.skin;
+  const skin = head && own ? head.skin : (av.skin || G_SKIN[3][1]);
+  const HG = inner => `<g transform="translate(100 71.5) scale(${G_HEADK}) translate(-100 -71.5)">${inner}</g>`;
   let s = gDefs(u);
-  const skinP = d => `<path d="${d}" fill="${skin}"/><path d="${d}" fill="url(#${u}sk)"/>`;
+  const skinP = (d, limb) => `<path d="${d}" fill="${skin}"/><path d="${d}" fill="url(#${u}sk)"/>${limb ? `<path d="${d}" fill="url(#${u}sh)" opacity=".75"/>` : ''}`;
   // back hair, hood
-  if(!face && hair?.[4]) s += `<path d="${hair[4]}" fill="${hairC}"/>`;
+  if(!head && hair?.[4]) s += HG(`<path d="${hair[4]}" fill="${hairC}"/>`);
   if(top && /Hoodie/.test(top.sub)) s += gFill(u, 'M80,82C78,60 122,60 120,82L112,92L88,92Z', top);
-  // legs + feet (skin)
-  s += [-1, 1].map(sx => skinP(gSm(gLeg(B, sx, 200, 394)))).join('');
-  if(!shoes || /Sandals/.test(shoes.sub)) s += [-1, 1].map(sx => { const c = gLegC(B, sx, 394); return `<ellipse cx="${gF(c + sx * 1.5)}" cy="400" rx="7.5" ry="5.2" fill="${skin}"/>`; }).join('');
-  // torso, arms, neck, hands
+  // legs + bare feet
+  s += [-1, 1].map(sx => skinP(gSm(gLeg(B, sx, 200, 394)), 1)).join('');
+  if(!shoes || /Sandals/.test(shoes.sub)) s += [-1, 1].map(sx => { const c = gLegC(B, sx, 392);
+    return `<g transform="translate(${gF(c)} 392) scale(${sx * 1.15} 1.15)"><path d="${G_FOOTP}" fill="${skin}"/><path d="${G_FOOTP}" fill="url(#${u}sk)"/><path d="M-2.6,11.6v-1.6M-.4,11.7v-1.5M1.8,11.7v-1.4M3.9,11.6v-1.3" stroke="rgba(0,0,0,.16)" stroke-width=".5" stroke-linecap="round"/></g>`; }).join('');
+  // torso, arms, neck
   s += skinP(gSm([[91, 80], [100 - B.S + 2, 90], [100 - B.S, 96], [100 - B.C, 122], [100 - B.W, 176], [100 - B.H, 204], [100, 214], [100 + B.H, 204], [100 + B.W, 176], [100 + B.C, 122], [100 + B.S, 96], [100 + B.S - 2, 90], [109, 80]]));
-  s += [-1, 1].map(sx => skinP(gSm(gArm(B, sx)))).join('');
-  s += skinP(gSm([[92, 62], [108, 62], [108.5, 86], [91.5, 86]]));
+  s += [-1, 1].map(sx => skinP(gSm(gArm(B, sx)), 1)).join('');
+  s += skinP(gSm([[91.6, 60], [108.4, 60], [109, 86], [91, 86]]), 1) + `<ellipse cx="100" cy="75" rx="8.5" ry="2.6" fill="#000" opacity=".1"/>`;
   // base layer when nothing is worn (tasteful, not bare)
-  if(!bot && !full) s += `<path d="${gSm([[100 - B.W - 1, 192], [100 + B.W + 1, 192], [100 + B.H + 1.5, 212], [gLegC(B, 1, 236) + gLegW(B, 236) + 1, 238], [100.5, 232], [99.5, 232], [gLegC(B, -1, 236) - gLegW(B, 236) - 1, 238], [100 - B.H - 1.5, 212]])}" fill="#D9D7D3"/>`;
+  if(!bot && !full) s += `<path d="${gSm([[100 - B.W - 1, 192], [100 + B.W + 1, 192], [100 + B.H + 1.5, 212], [gLegC(B, 1, 236) + gLegW(B, 236) + 1, 238], [100.5, 232], [99.5, 232], [gLegC(B, -1, 236) - gLegW(B, 236) - 1, 238], [100 - B.H - 1.5, 212]])}" fill="#D9D7D3"/><path d="${gSm([[100 - B.W - 1, 192], [100 + B.W + 1, 192], [100 + B.H + 1.5, 212], [gLegC(B, 1, 236) + gLegW(B, 236) + 1, 238], [100.5, 232], [99.5, 232], [gLegC(B, -1, 236) - gLegW(B, 236) - 1, 238], [100 - B.H - 1.5, 212]])}" fill="url(#${u}sh)" opacity=".5"/>`;
   if(!top && woman) s += `<path d="${gSm([[100 - B.C, 112], [100 + B.C, 112], [100 + B.C - 1, 134], [100 - B.C + 1, 134]])}" fill="#D9D7D3"/>`;
-  // bottoms
   if(bot) s += gBottom(u, B, bot);
   if(shoes) s += gShoes(u, B, shoes);
   if(top) s += gTop(u, B, top, !!outer);
   if(outer) s += gOuter(u, B, outer, top);
-  // hands over sleeves
-  s += [-1, 1].map(sx => `<ellipse cx="${gF(100 + sx * (B.S + 5 + B.g * 1.2))}" cy="233" rx="6" ry="10.5" fill="${skin}"/>`).join('');
+  // hands over the sleeves: palm, fingers, thumb, soft shading
+  s += [-1, 1].map(sx => `<g transform="translate(${gF(100 + sx * (B.S + 6.4 + B.g * 1.6))} 221) scale(${gF(sx * 1.65)} 1.65)"><path d="${G_HANDP}" fill="${skin}"/><path d="${G_THUMBP}" fill="${skin}"/><path d="${G_HANDP}" fill="url(#${u}sh)" opacity=".7"/><path d="${G_THUMBP}" fill="#000" opacity=".06"/><path d="M-1.6,13.2v7.4M.4,13.6v8.2M2.3,13.4v7" stroke="rgba(0,0,0,.14)" stroke-width=".45" stroke-linecap="round"/></g>`).join('');
   for(const it of [...by('watch'), ...by('bag'), ...by('acc')]) s += gAcc(u, B, it, 'body');
   // head
-  if(face) s += `<clipPath id="${u}fc"><ellipse cx="100" cy="47" rx="19.5" ry="25.5"/></clipPath><image href="${esc(av.face)}" x="77" y="18" width="46" height="58" preserveAspectRatio="xMidYMid slice" clip-path="url(#${u}fc)"/><ellipse cx="100" cy="47" rx="19.5" ry="25.5" fill="none" stroke="rgba(0,0,0,.08)"/>`;
-  else {
-    s += `<ellipse cx="82.3" cy="53" rx="2.6" ry="4.4" fill="${skin}"/><ellipse cx="117.7" cy="53" rx="2.6" ry="4.4" fill="${skin}"/>` + skinP('M100,28.5C110,28.5 117.5,37 117.5,50C117.5,63 109.5,71.5 100,71.5C90.5,71.5 82.5,63 82.5,50C82.5,37 90,28.5 100,28.5Z');
-    s += `<g opacity=".72"><path d="M90,44.5C92,43.4 95,43.4 97,44.5M103,44.5C105,43.4 108,43.4 110,44.5" stroke="${hairC}" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="93.5" cy="49.5" rx="1.5" ry="1.7" fill="#2A211C"/><ellipse cx="106.5" cy="49.5" rx="1.5" ry="1.7" fill="#2A211C"/><path d="M100,51.5L98.6,58.5L101.4,58.5" stroke="rgba(0,0,0,.18)" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M96,64C98.5,65.4 101.5,65.4 104,64" stroke="${woman ? '#B5525A' : 'rgba(0,0,0,.35)'}" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>`;
-    if(beard?.[2]) s += `<path d="${beard[2]}" fill="${hairC}" opacity="${beard[0] === 'stubble' ? .3 : .92}"/>`;
-    if(hair?.[5]) s += `<path d="${hair[5]}" fill="${hairC}"/><path d="${hair[5]}" fill="url(#${u}sk)" opacity=".6"/>`;
+  if(head){
+    const w = 13 / head.ed, h = w * head.ar, tone = own ? '' : (() => {   // match the photo's skin to the chosen skin tone
+      const c = h2 => [1, 3, 5].map(n => parseInt(h2.slice(n, n + 2), 16)), a = c(head.skin), b = c(skin), r = i => Math.max(.75, Math.min(1.3, b[i] / Math.max(1, a[i])));
+      return `<filter id="${u}tn"><feColorMatrix type="matrix" values="${r(0)} 0 0 0 0 0 ${r(1)} 0 0 0 0 0 ${r(2)} 0 0 0 0 0 1 0"/></filter>`; })();
+    s += HG(`${tone}<image href="${esc(head.src)}" x="${gF(100 - head.ex * w)}" y="${gF(71.5 - head.cy * h)}" width="${gF(w)}" height="${gF(h)}" ${tone ? `filter="url(#${u}tn)"` : ''}/>`);
+  } else {
+    let hs = `<ellipse cx="82.3" cy="53" rx="2.6" ry="4.4" fill="${skin}"/><ellipse cx="117.7" cy="53" rx="2.6" ry="4.4" fill="${skin}"/>` + skinP('M100,28.5C110,28.5 117.5,37 117.5,50C117.5,63 109.5,71.5 100,71.5C90.5,71.5 82.5,63 82.5,50C82.5,37 90,28.5 100,28.5Z');
+    hs += `<g opacity=".72"><path d="M90,44.5C92,43.4 95,43.4 97,44.5M103,44.5C105,43.4 108,43.4 110,44.5" stroke="${hairC}" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="93.5" cy="49.5" rx="1.5" ry="1.7" fill="#2A211C"/><ellipse cx="106.5" cy="49.5" rx="1.5" ry="1.7" fill="#2A211C"/><path d="M100,51.5L98.6,58.5L101.4,58.5" stroke="rgba(0,0,0,.18)" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M96,64C98.5,65.4 101.5,65.4 104,64" stroke="${woman ? '#B5525A' : 'rgba(0,0,0,.35)'}" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>`;
+    if(beard?.[2]) hs += `<path d="${beard[2]}" fill="${hairC}" opacity="${beard[0] === 'stubble' ? .3 : .92}"/>`;
+    if(hair?.[5]) hs += `<path d="${hair[5]}" fill="${hairC}"/><path d="${hair[5]}" fill="url(#${u}sk)" opacity=".6"/>`;
+    s += HG(hs);
   }
-  for(const it of by('acc')) s += gAcc(u, B, it, 'head');
-  const vb = o.crop === 'head' ? '58 8 84 112' : o.crop === 'bust' ? '40 6 120 150' : '18 4 164 418';
+  s += HG(by('acc').map(it => gAcc(u, B, it, 'head')).join(''));
+  const vb = o.crop === 'head' ? '54 2 92 118' : o.crop === 'bust' ? '38 2 124 154' : '18 2 164 420';
   return `<svg class="gz-av ${o.cls || ''}" viewBox="${vb}" role="img" aria-label="${esc(o.label || (items.length ? 'Avatar wearing ' + items.map(gAlt).join(', ') : 'Your avatar'))}">${s}</svg>`;
 }
 function gTop(u, B, it, under){
@@ -10039,7 +10137,11 @@ function gStage(items, mode, cls = ''){
   const its = items.filter(Boolean), lock = mode === 'home' ? new Set(gPlan(S.gday || todayKey()).lock || []) : new Set(), used = {};
   const pins = its.map(it => { const sl = gSlot(it), [l, t] = G_PIN[sl] || [80, 60], k = used[sl] = (used[sl] || 0) + 1;
     return `<button class="gz-pin ${lock.has(it.id) ? 'lk' : ''}" style="left:${l}%;top:${t + (k - 1) * 13}%" data-g="${mode === 'try' ? 'tryrm' : 'swap'}" data-id="${esc(it.id)}" aria-label="${mode === 'try' ? 'Remove ' : S.glock ? 'Lock or unlock ' : 'Swap '}${esc(gAlt(it))}">${gArt(it)}${mode === 'try' ? '<i class="x" aria-hidden="true">×</i>' : lock.has(it.id) ? `<i class="lkb" aria-hidden="true">${ic('lock', 10)}</i>` : ''}</button>`; }).join('');
-  return `<div class="gz-stage ${cls}"><div class="gz-fig">${gAvatar({ items: its })}</div>${pins}</div>`;
+  // photo avatar: a real try-on render when there is one; otherwise the quick 2D preview with a "Render on me" button
+  const R = gAiVer() && its.length && (mode === 'home' || mode === 'try') ? gAiRender(its) : null;
+  const rb = !R || R.done ? '' : R.pending ? `<span class="gz-rst" role="status"><i></i>Rendering on your avatar · usually 5–15 min</span>`
+    : `<button class="gz-pill gz-rbtn" data-g="render" data-v="${esc(its.map(i => i.id).join(','))}">${ic('spark', 14)} ${R.failed ? 'Try the render again' : 'Render on me'}</button>`;
+  return `<div class="gz-stage ${cls} ${gAiVer() ? 'ai' : ''}"><div class="gz-fig">${gAvatar({ items: its, big: true })}</div>${pins}${rb}</div>`;
 }
 const gChips = (list, cur, act, extra = '') => `<div class="gz-chips" role="group">${list.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-g="${act}" data-v="${esc(v)}" aria-pressed="${cur === v}">${l}</button>`).join('')}${extra}</div>`;
 const gHead = (title, left = '', right = '') => `<header class="gz-head"><div class="l">${left}</div><h1>${title}</h1><div class="r">${right}</div></header>`;
@@ -10231,6 +10333,7 @@ function GMe(){
     <div class="gz-meg"><div class="gz-colA"><section class="gz-avc"><div class="gz-stage sm"><div class="gz-fig">${gAvatar({ items: gItems(gPlan(t).items) })}</div></div>
       <div class="t"><small>${esc(displayName())}</small><b>My Avatar</b><span>${esc(sum)}</span>
       <button class="gz-pill dark" data-g="wizard">${ic(av ? 'edit' : 'user', 15)} ${av ? 'Edit avatar' : 'Create my avatar'}</button></div></section>
+      ${gAvStatus()}${gAvVersions()}
       <div class="gz-stats"><div><b>${S.G.it.filter(i => i.st !== 'donated').length}</b><small>pieces</small></div><div><b>${S.G.cb.length}</b><small>looks</small></div><div><b>${worn}</b><small>worn this month</small></div><div><b>${S.G.wl.filter(w => w.st !== 'bought').length}</b><small>wishlist</small></div></div></div>
     <div class="gz-colB"><div class="gz-list">
       ${row('data-g="go" data-v="g-ins"', ic('bars', 18), 'Insights', 'Most worn, cost per wear, colours, spending')}
@@ -10249,8 +10352,8 @@ function GMe(){
       <label class="gz-inline">Monthly style budget <input class="gz-in sm" data-gc="bud" inputmode="decimal" value="${c.bud || ''}" placeholder="0"></label>
     </div>
     <div class="gz-sec"><h3>Privacy</h3></div>
-    <div class="gz-card2 priv"><p>Your photos and avatar are private to your account: only you can read them (Firestore security rules), they are encrypted at rest by Google Cloud, and they're only used to draw your avatar on this screen — never shared or used for anything else.</p>
-      <button class="gz-pill danger" data-g="avdel" ${av ? '' : 'disabled'}>${ic('trash', 15)} Delete my photos and avatar</button></div>
+    <div class="gz-card2 priv"><p>${gPrivTxt()}</p>${av?.consentAt ? `<small class="gz-lim">You agreed on ${esc(gFmtD(new Date(av.consentAt).toISOString().slice(0, 10), { day:'numeric', month:'short', year:'numeric' }))}</small>` : ''}
+      <button class="gz-pill danger" data-g="avdel" ${av || (S.gjobs || []).length ? '' : 'disabled'}>${ic('trash', 15)} Delete my photos and avatar</button></div>
     <div class="gz-list">${row('data-act="tab" data-v="hub"', ic('apps', 18), 'Main menu', 'All areas')}${row('data-act="signout"', ic('out', 18), S.user?.demo ? 'Exit demo' : 'Sign out', '')}</div></div></div>`);
 }
 
@@ -10539,52 +10642,436 @@ function gBarberShow(kind){
   el.hidden = false;
 }
 
-/* ---------- avatar setup wizard (Profile → My Avatar) ---------- */
-function gWizard(){
-  const a = gAv(), w = S.G.av ? JSON.parse(JSON.stringify(S.G.av)) : { gender:'man', h:'', w:'', body:'regular', fit:'regular', fitW:'regular', skin: G_SKIN[3][1], hairC: G_HAIRC[1][1], hair:'', beard:'', face:'', bodyPhoto:'', useFace:true, consentAt:0 };
-  GZ = { kind:'wiz', step: a ? 6 : 1, d: w }; G_DRAW.wiz();
+/* =====================================================================
+   STYLE & GROOMING · PHOTO AVATAR
+   The photo-real avatar and outfit try-ons are made by avatar/run.mjs on GitHub Actions with Gemini (the key never
+   reaches the app). The app writes the photos (avph), a request (avjobs) and reads results (avimg), see CLAUDE.md.
+   Photo checks, colouring, hair/beard guesses and the illustrated head cut-out run on this device with Human
+   (self-hosted in /vendor/human). Without photos, in demo mode or before the first avatar is ready, the
+   illustrated avatar is used.
+   ===================================================================== */
+const G_AI_LIM = { av:10, tr:50 };           // keep in step with AV_DAY / TRY_DAY in avatar/run.mjs
+const GIMG = new Map();                       // avimg id → object URL ('' while it loads)
+let G_GENT = 0, G_JOBST = {};
+const gAiOn = () => !!(Store?.avJob && !S.user?.demo);
+const gAiVer = () => { const a = gAv(); return gAiOn() && a?.aiVer?.img && a.mode !== 'illus' ? a.aiVer : null; };
+const gLeft = k => Math.max(0, G_AI_LIM[k] - (+S.glim?.[k] || 0));
+const gAiJobs = kind => (S.gjobs || []).filter(j => j.kind === kind).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+const gAiLastJob = () => gAiJobs('avatar')[0] || null;
+const gAiKey = items => `${gAiVer()?.img}|${items.filter(i => !String(i.id).startsWith('wl-')).map(i => i.id).sort().join(',')}`.slice(0, 400);
+function gAiRender(items){
+  const k = gAiKey(items), js = gAiJobs('tryon').filter(j => j.key === k);
+  return { done: js.find(j => j.st === 'done' && j.res?.[0]?.img) || null, pending: js.find(j => j.st === 'queued' || j.st === 'working') || null, failed: js.find(j => j.st === 'failed') || null };
 }
+function gImgUrl(id){
+  if(!id) return '';
+  if(GIMG.has(id)) return GIMG.get(id);
+  GIMG.set(id, '');
+  Promise.resolve(Store.avImg?.(id)).then(d => d ? fetch(d).then(r => r.blob()) : null).then(b => {
+    if(!b){ GIMG.delete(id); return; }
+    GIMG.set(id, URL.createObjectURL(b)); schedule(); if(GZ?.kind === 'wiz'){ gzPull(); G_DRAW.wiz(); }
+  }).catch(() => GIMG.delete(id));
+  return '';
+}
+// the photo avatar: a cached try-on render (stage only) or the cut-out with the clothes' photos placed on the body (2D compositing)
+function gAiFig(o, v){
+  const items = (o.items || []).filter(Boolean), lbl = esc(o.label || (items.length ? 'Your photo avatar wearing ' + items.map(gAlt).join(', ') : 'Your photo avatar'));
+  const R = items.length ? gAiRender(items) : null, rid = o.big ? R?.done?.res?.[0]?.img : '', rurl = rid ? gImgUrl(rid) : '';
+  if(rurl) return `<svg class="gz-av ai photo ${o.cls || ''}" viewBox="0 0 1024 1536" role="img" aria-label="${lbl}"><image href="${rurl}" width="1024" height="1536"/></svg>`;
+  const base = gImgUrl(v.cut); if(!base) return null;
+  const P = v.pose || {}, X = p => p[0] * 1024, Y = p => p[1] * 1536, M = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  let s = `<image href="${base}" width="1024" height="1536"/>`;
+  if(P.ls && P.rs && P.lh && P.rh){
+    const sw = Math.abs(X(P.ls) - X(P.rs)), sc = X(M(P.ls, P.rs)), sy = Math.min(Y(P.ls), Y(P.rs)), hy = (Y(P.lh) + Y(P.rh)) / 2, hc = X(M(P.lh, P.rh)), hw = Math.abs(X(P.lh) - X(P.rh));
+    const feet = P.la && P.ra, ay = feet ? (Y(P.la) + Y(P.ra)) / 2 : 1536 * .9, ac = feet ? X(M(P.la, P.ra)) : hc, aw = feet ? Math.abs(X(P.la) - X(P.ra)) : hw, torso = hy - sy;
+    const box = (it, x, y, w, h, al = 'xMidYMin') => it?.img ? `<image href="${esc(it.img)}" x="${gF(x)}" y="${gF(y)}" width="${gF(w)}" height="${gF(h)}" preserveAspectRatio="${al} meet"/>` : '';
+    const by = sl => items.find(i => gSlot(i) === sl && !gFull(i)), full = items.find(gFull);
+    if(full) s += box(full, sc - sw * .95, sy - sw * .16, sw * 1.9, ay - sy + sw * .1);
+    else s += box(by('bottom'), hc - hw * 1.35, hy - torso * .12, hw * 2.7, ay - hy + torso * .18);
+    s += box(by('shoes'), ac - aw / 2 - sw * .32, ay - sw * .1, aw + sw * .64, sw * .42, 'xMidYMid');
+    if(!full) s += box(by('top'), sc - sw * .8, sy - sw * .17, sw * 1.6, torso * 1.2 + sw * .17);
+    s += box(by('outer'), sc - sw * .9, sy - sw * .2, sw * 1.8, torso * 1.32 + sw * .2);
+  }
+  return `<svg class="gz-av ai ${o.big && R?.pending ? 'gz-rend' : ''} ${o.cls || ''}" viewBox="0 0 1024 1536" role="img" aria-label="${lbl}">${s}</svg>`;
+}
+async function gRender(items){
+  const v = gAiVer(); if(!v) return;
+  const its = items.filter(i => !String(i.id).startsWith('wl-')); if(!its.length) return toast('Pick some clothes from your closet first');
+  const R = gAiRender(its); if(R.done) return toast('This outfit is already rendered'); if(R.pending) return toast('Already rendering — usually 5–15 minutes');
+  if(!gLeft('tr')) return toast(`Today's ${G_AI_LIM.tr} try-on renders are used up — the quick preview stays on`);
+  Store.avJob({ kind:'tryon', st:'queued', createdAt: Date.now(), ver: v.img, key: gAiKey(its), items: its.map(i => i.id).sort().slice(0, 8) });
+  gHaptic(12); toast('Rendering this outfit on your avatar — usually 5–15 minutes');
+}
+function gAiJobsChanged(){
+  if(GZ?.kind !== 'wiz' || !GZ.job) return;
+  const j = (S.gjobs || []).find(x => x.id === GZ.job), st = j?.st || '';
+  if(st === G_JOBST[GZ.job]) return; G_JOBST[GZ.job] = st;
+  if(st === 'done' && GZ.step === 5){ GZ.step = 6; GZ.pick = 0; GZ.cmp = false; gHaptic(20); }
+  if(GZ.step >= 5){ gzPull(); G_DRAW.wiz(); }
+}
+
+/* ---------- on-device photo checks (Human, self-hosted) ---------- */
+let G_HUMAN = null;
+async function gHuman(){
+  G_HUMAN ||= (async () => {
+    const M = await import('/vendor/human/human.esm.js'), Human = M.Human || M.default;
+    const h = new Human({ modelBasePath:'/vendor/human/models/', backend:'wasm', wasmPath:'/vendor/human/wasm/', wasmPlatformFetch:false, debug:false, cacheSensitivity:0, warmup:'none', filter:{ enabled:false },
+      face:{ enabled:true, detector:{ rotation:true, maxDetected:4, minConfidence:.35, return:false }, mesh:{ enabled:true }, iris:{ enabled:true }, description:{ enabled:false },
+        emotion:{ enabled:false }, antispoof:{ enabled:false }, liveness:{ enabled:false }, attention:{ enabled:false } },
+      body:{ enabled:true, modelPath:'movenet-lightning.json', minConfidence:.2 }, hand:{ enabled:false }, object:{ enabled:false }, gesture:{ enabled:false },
+      segmentation:{ enabled:false, modelPath:'selfie.json' } });
+    try{ await h.load(); await h.init(); }catch{ h.config.backend = 'cpu'; await h.init(); await h.load(); }
+    return h;
+  })();
+  try{ return await G_HUMAN; }catch(e){ G_HUMAN = null; throw e; }
+}
+const gCv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+async function gLoadFile(file, max){
+  const img = await gImg(file), k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = gCv(Math.round(img.naturalWidth * k), Math.round(img.naturalHeight * k));
+  c.getContext('2d', { willReadFrequently:true }).drawImage(img, 0, 0, c.width, c.height); return c;
+}
+const gJpeg = (c, max) => { let q = .9, u = c.toDataURL('image/jpeg', q); while(u.length > max && q > .5){ q -= .08; u = c.toDataURL('image/jpeg', q); } return u; };
+function gRegion(c, x, y, w, h){
+  x = Math.max(0, Math.round(x)); y = Math.max(0, Math.round(y)); w = Math.max(1, Math.min(c.width - x, Math.round(w))); h = Math.max(1, Math.min(c.height - y, Math.round(h)));
+  const d = c.getContext('2d', { willReadFrequently:true }).getImageData(x, y, w, h).data; let r = 0, g = 0, b = 0, n = 0, l2 = 0, s = 0;
+  for(let i = 0; i < d.length; i += 4){ r += d[i]; g += d[i + 1]; b += d[i + 2]; const L = .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2], mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); l2 += L * L; s += mx ? (mx - mn) / mx : 0; n++; }
+  r /= n; g /= n; b /= n; const L = .299 * r + .587 * g + .114 * b; return { r, g, b, L, sd: Math.sqrt(Math.max(0, l2 / n - L * L)), sat: s / n };
+}
+// sharpness = variance of the Laplacian on a small grey copy (low = blurry)
+function gSharpness(c, x, y, w, h){
+  const W = 160, H = Math.max(8, Math.round(W * h / Math.max(1, w))), t = gCv(W, H), tx = t.getContext('2d', { willReadFrequently:true }); tx.drawImage(c, x, y, w, h, 0, 0, W, H);
+  const d = tx.getImageData(0, 0, W, H).data, g = new Float32Array(W * H); for(let i = 0; i < W * H; i++) g[i] = .299 * d[i * 4] + .587 * d[i * 4 + 1] + .114 * d[i * 4 + 2];
+  let s = 0, s2 = 0, n = 0; for(let yy = 1; yy < H - 1; yy++) for(let xx = 1; xx < W - 1; xx++){ const i = yy * W + xx, v = 4 * g[i] - g[i - 1] - g[i + 1] - g[i - W] - g[i + W]; s += v; s2 += v * v; n++; }
+  const m = s / n; return s2 / n - m * m;
+}
+const gHexOf = ({ r, g, b }) => '#' + [r, g, b].map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+const gHue = ({ r, g, b }) => { const mx = Math.max(r, g, b), mn = Math.min(r, g, b); if(mx === mn) return 0; const d = mx - mn; let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; return h < 0 ? h + 360 : h; };
+async function gMask(H, c){
+  try{
+    const t = await H.segmentation(c, { segmentation:{ enabled:true, modelPath:'selfie.json' } }); if(!t) return null;
+    const data = await t.data(), sh = t.shape; H.tf.dispose(t);
+    const h = sh[0], w = sh[1], ch = sh[2] || 1, a = new Float32Array(w * h); let mx = 0;
+    for(let i = 0; i < w * h; i++){ a[i] = data[i * ch + (ch - 1)]; if(a[i] > mx) mx = a[i]; }
+    if(mx > 1.5) for(let i = 0; i < a.length; i++) a[i] /= 255;
+    return { w, h, a, at: (x, y) => a[Math.min(h - 1, Math.max(0, Math.floor(y * h / c.height))) * w + Math.min(w - 1, Math.max(0, Math.floor(x * w / c.width)))] };
+  }catch(e){ console.warn('segmentation', e); return null; }
+}
+// face photo: checks + skin, hair colour, hair length, beard + a head-and-hair cut-out for the illustrated avatar
+async function gFaceCheck(file){
+  const c = await gLoadFile(file, 1024), H = await gHuman(), r = await H.detect(c);
+  const out = { photo: gJpeg(c, 560000), block:[], warn:[], ok:[] };
+  const faces = (r.face || []).filter(f => f.score > .4).sort((a, b) => b.box[2] * b.box[3] - a.box[2] * a.box[3]);
+  if(!faces.length){ out.block.push("We couldn't find a face — use a clear photo of your face looking at the camera"); return out; }
+  if(faces.length > 1) out.warn.push('More than one person — the biggest face is used. A photo of just you works best');
+  const f = faces[0], [bx, by, bw, bh] = f.box, m = f.mesh || [], P = i => m[i] || [bx + bw / 2, by + bh / 2];
+  const yaw = f.rotation?.angle?.yaw || 0, pitch = f.rotation?.angle?.pitch || 0;
+  if(Math.abs(yaw) > .35 || Math.abs(pitch) > .35) out.block.push('Please look straight at the camera'); else out.ok.push('Facing the camera');
+  const open = (u, l, a, b) => Math.hypot(P(u)[0] - P(l)[0], P(u)[1] - P(l)[1]) / Math.max(1, Math.hypot(P(a)[0] - P(b)[0], P(a)[1] - P(b)[1]));
+  const eo = Math.max(open(159, 145, 33, 133), open(386, 374, 263, 362));
+  const ebox = ids => { const xs = ids.map(i => P(i)[0]), ys = ids.map(i => P(i)[1]), w = Math.max(...xs) - Math.min(...xs); return [Math.min(...xs) - w * .15, Math.min(...ys) - w * .3, w * 1.3, w * .9]; };
+  const eL = gRegion(c, ...ebox([33, 133, 159, 145])), eR = gRegion(c, ...ebox([263, 362, 386, 374]));
+  const ck = i => gRegion(c, P(i)[0] - bw * .06, P(i)[1] - bw * .06, bw * .12, bw * .12), c1 = ck(50), c2 = ck(280);
+  const skin = { r:(c1.r + c2.r) / 2, g:(c1.g + c2.g) / 2, b:(c1.b + c2.b) / 2 }; skin.L = .299 * skin.r + .587 * skin.g + .114 * skin.b;
+  if((eL.L + eR.L) / 2 < skin.L * .45 && (eL.sd + eR.sd) / 2 < 30) out.warn.push('Please remove sunglasses for a better match');
+  else if(eo < .1) out.block.push('Your eyes need to be open and visible');
+  else out.ok.push('Eyes visible');
+  const fr = gRegion(c, bx, by, bw, bh);
+  if(fr.L < 70) out.warn.push('The photo is quite dark — face a window or a lamp');
+  else if(fr.L > 215) out.warn.push('The photo is very bright — avoid direct sun or flash');
+  else out.ok.push('Good light');
+  if(gSharpness(c, bx, by, bw, bh) < 40) out.warn.push('The photo looks blurry — hold the camera steady or use a sharper photo');
+  if(bw < c.width * .16) out.warn.push('Your face is quite small — move closer or crop the photo');
+  const hue = gHue(skin); if(fr.sat > .62 || (hue > 55 && hue < 330)) out.warn.push('Looks like a filter or heavy edit — an unedited photo gives a truer likeness');
+  // colouring
+  out.skinPhoto = gHexOf(skin); out.skin = gNear(skin.r, skin.g, skin.b, G_SKIN)[1];
+  const top = P(10), hr = gRegion(c, top[0] - bw * .22, top[1] - bh * .16, bw * .44, bh * .1);
+  const bald = Math.hypot(hr.r - skin.r, hr.g - skin.g, hr.b - skin.b) < 34;
+  out.hairC = gNear(hr.r, hr.g, hr.b, G_HAIRC)[1];
+  // beard: chin and jaw darker than the cheeks
+  const chin = P(152), lip = P(17), cr = gRegion(c, chin[0] - bw * .14, lip[1] + (chin[1] - lip[1]) * .3, bw * .28, (chin[1] - lip[1]) * .65);
+  const jw = i => gRegion(c, P(i)[0] - bw * .05, P(i)[1] - bw * .05, bw * .1, bw * .1), jaw = (jw(172).L + jw(397).L) / 2;
+  const mr = gRegion(c, P(164)[0] - bw * .1, P(164)[1] - bw * .02, bw * .2, bw * .05);
+  const bt = Math.min(cr.L, jaw) / Math.max(1, skin.L), mt = mr.L / Math.max(1, skin.L);
+  out.beard = bt < .55 ? 'full' : bt < .7 ? 'short' : bt < .86 ? 'stubble' : mt < .72 ? 'mous' : 'clean';
+  // hair length + the cut-out need the person mask
+  const mask = await gMask(H, c);
+  if(mask){
+    const eyeY = (P(33)[1] + P(263)[1]) / 2, side = [bx - bw * .16, bx + bw * 1.16].map(x => { let y = eyeY; while(y < c.height - 1 && mask.at(x, y) > .5) y += 2; return y; });
+    const end = Math.max(...side), len = end < eyeY + bh * .3 ? 's' : end < chin[1] + bh * .25 ? 'm' : 'l';
+    out.hairLen = bald ? 's' : len;
+    out.head = gHeadCut(c, mask, f, skin);
+  }
+  return out;
+}
+// head + hair cut out from the background, fading out into the neck, plus where the chin and eyes are (0–1 of the cut-out)
+function gHeadCut(c, mask, f, skin){
+  const [bx, by, bw, bh] = f.box, m = f.mesh, chin = m[152], eL = m[468] || m[33], eR = m[473] || m[263];
+  const x0 = Math.max(0, bx - bw * .5), x1 = Math.min(c.width, bx + bw * 1.5), y0 = Math.max(0, by - bh * .7), y1 = Math.min(c.height, chin[1] + bh * .45);
+  const W = 300, k = W / (x1 - x0), H = Math.round((y1 - y0) * k), o = gCv(W, H), ox = o.getContext('2d', { willReadFrequently:true });
+  ox.drawImage(c, x0, y0, x1 - x0, y1 - y0, 0, 0, W, H);
+  const id = ox.getImageData(0, 0, W, H), d = id.data, cy = (chin[1] - y0) * k, fh = bh * k;
+  // inside the face outline the mask is trusted fully (segmentation can be soft on the face)
+  const sil = (f.annotations?.silhouette || []).map(p => [(p[0] - x0) * k, (p[1] - y0) * k]);
+  const inside = (x, y) => { let r = false; for(let i = 0, j = sil.length - 1; i < sil.length; j = i++){ const [xi, yi] = sil[i], [xj, yj] = sil[j]; if((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) r = !r; } return r; };
+  for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){
+    const i = (y * W + x) * 4, sx = x0 + x / k, sy = y0 + y / k;
+    let a = sil.length > 2 && inside(x, y) ? 1 : Math.min(1, Math.max(0, (mask.at(sx, sy) - .35) / .4));
+    if(y > cy - fh * .02){   // below the chin keep only the neck, fading into the drawn neck (no collar or shoulders)
+      const nx = Math.abs(x - (chin[0] - x0) * k) / (fh * .26), ny = (y - cy + fh * .02) / (fh * .3);
+      a *= Math.max(0, Math.min(1, (1 - nx) * 3)) * Math.max(0, 1 - ny); }
+    d[i + 3] = Math.round(a * 255);
+  }
+  ox.putImageData(id, 0, 0);
+  let q = .86, src = o.toDataURL('image/webp', q); while(src.length > 110000 && q > .45){ q -= .1; src = o.toDataURL('image/webp', q); }
+  if(!src.startsWith('data:image/webp')) src = o.toDataURL('image/png');
+  return { src, cx: +((chin[0] - x0) * k / W).toFixed(4), cy: +(cy / H).toFixed(4), ex: +(((eL[0] + eR[0]) / 2 - x0) * k / W).toFixed(4), ey: +(((eL[1] + eR[1]) / 2 - y0) * k / H).toFixed(4), ed: +(Math.hypot(eR[0] - eL[0], eR[1] - eL[1]) * k / W).toFixed(4), ar: +(H / W).toFixed(4), skin: gHexOf(skin) };
+}
+// full-body photo: whole body in frame, standing; shoulder/hip ratio suggests a body type
+async function gBodyCheck(file){
+  const c = await gLoadFile(file, 1280), H = await gHuman(), r = await H.detect(c), out = { photo: gJpeg(c, 700000), block:[], warn:[], ok:[] };
+  const k = {}; for(const p of r.body?.[0]?.keypoints || []) if(p.score > .3) k[p.part] = p.position;
+  const faces = (r.face || []).filter(f => f.score > .4);
+  if(!k.nose && !faces.length){ out.block.push("We couldn't find you in this photo — stand in front of a plain wall, whole body in frame"); return out; }
+  if(faces.length > 1) out.warn.push('Other people are in the photo — a photo of just you works best');
+  if(!k.nose || !(k.leftAnkle || k.rightAnkle)) out.block.push('Your whole body needs to be in the picture, from head to feet');
+  else {
+    out.ok.push('Whole body in frame');
+    const sy = (k.leftShoulder?.[1] ?? k.rightShoulder?.[1]), hy = (k.leftHip?.[1] ?? k.rightHip?.[1]), ky = (k.leftKnee?.[1] ?? k.rightKnee?.[1]), ay = Math.max(k.leftAnkle?.[1] || 0, k.rightAnkle?.[1] || 0);
+    if(sy != null && hy != null && ky != null && (ay - hy) < (hy - sy) * .95 || (ky != null && hy != null && ky < hy + (ay - hy) * .25)) out.block.push('Please stand up straight for this photo (it looks like you are sitting)');
+    else out.ok.push('Standing');
+    if(k.leftShoulder && k.rightShoulder && k.leftHip && k.rightHip){
+      const ratio = Math.abs(k.leftShoulder[0] - k.rightShoulder[0]) / Math.max(1, Math.abs(k.leftHip[0] - k.rightHip[0]));
+      out.bodyGuess = ratio > 1.75 ? 'broad' : ratio > 1.5 ? 'athletic' : ratio < 1.15 ? 'curvy' : 'regular';
+    }
+  }
+  const all = gRegion(c, 0, 0, c.width, c.height); if(all.L < 60) out.warn.push('The photo is quite dark — more light helps');
+  if(gSharpness(c, 0, 0, c.width, c.height) < 25) out.warn.push('The photo looks blurry');
+  return out;
+}
+
+/* ---------- avatar wizard: Gender → Body → Photos → Colouring → Generate → Review ---------- */
+const G_HAIR_GUESS = { m:{ s:'crew', m:'side', l:'mlong' }, w:{ s:'pixie', m:'bob', l:'wlong' } };
+const gMmSs = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const gAiCan = d => gAiOn() && d.hasFace && d.useFace !== false;
+function gWizard(){
+  const a = gAv(), w = { gender:'man', h:'', w:'', body:'regular', fit:'regular', fitW:'regular', sh:0, wa:0, hp:0, skin: G_SKIN[3][1], hairC: G_HAIRC[1][1], hair:'', beard:'', useFace:true, consentAt:0,
+    ...(a ? JSON.parse(JSON.stringify(a)) : {}) };
+  w.m_ch = a?.meas?.ch || ''; w.m_wa = a?.meas?.wa || ''; w.m_hp = a?.meas?.hp || '';
+  w.consent = !!w.consentAt; w.hasFace = !!(a?.photos?.face || a?.face); w.hasBody = !!(a?.photos?.body || a?.bodyPhoto);
+  if(a?.face){ w.faceNew = true; } else w.face = '';           // older avatars kept the photos inside the profile: they move to the private photo store
+  if(a?.bodyPhoto){ w.bodyNew = true; } else w.bodyPhoto = '';
+  GZ = { kind:'wiz', step: a ? 6 : 1, d: w, pick: 0 };
+  const j = gAiLastJob();
+  if(j && (j.st === 'queued' || j.st === 'working')){ GZ.step = 5; GZ.job = j.id; GZ.t0 = j.createdAt; }
+  else if(j && j.st === 'done' && j.id !== a?.aiSeen){ GZ.step = 6; GZ.job = j.id; }
+  else if(j && j.st === 'failed' && j.id !== a?.aiSeen && (a?.aiSeen || '') !== 'x' + j.id){ GZ.step = 5; GZ.job = j.id; }
+  G_DRAW.wiz();
+}
+const gWizCands = () => { const j = GZ.job && (S.gjobs || []).find(x => x.id === GZ.job); return j?.st === 'done' && j.res?.length ? j.res.map(r => ({ ...r, job: j.id })) : (gAv()?.aiHist || []); };
+function gChk(c){
+  if(!c) return '';
+  return `<ul class="gz-chk">${c.block.map(t => `<li class="b">${ic('x', 12)}<span>${esc(t)}</span></li>`).join('')}${c.warn.map(t => `<li class="w"><i class="wi" aria-hidden="true">!</i><span>${esc(t)}</span></li>`).join('')}${c.ok.map(t => `<li class="o">${ic('check', 12)}<span>${esc(t)}</span></li>`).join('')}</ul>`;
+}
+const G_SIL = `<svg viewBox="0 0 200 430" class="gz-sil" aria-hidden="true"><g fill="currentColor"><ellipse cx="100" cy="45" rx="21" ry="26"/><path d="M90 62h20l2 26H88z"/><path d="M60 104c2-12 12-17 26-19l14-2 14 2c14 2 24 7 26 19l-3 50c-2 22-4 42-3 62H66c1-20-1-40-3-62z"/><path d="M64 214h72l2 22-10 4h-56l-10-4z"/></g><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M67 102l-10 58-6 58M133 102l10 58 6 58" stroke-width="20"/><path d="M84 232l-2 82-1 84M116 232l2 82 1 84" stroke-width="30"/></g><g fill="currentColor"><ellipse cx="50" cy="226" rx="9" ry="13"/><ellipse cx="150" cy="226" rx="9" ry="13"/><path d="M68 398h26c3 0 4 4 2 7l-2 4H64c-4 0-5-5-2-8z"/><path d="M132 398h-26c-3 0-4 4-2 7l2 4h30c4 0 5-5 2-8z"/></g></svg>`;
+const gPrivTxt = () => gAiOn()
+  ? `Your photos are stored in your own account, encrypted by Google Cloud, and only you can read them (Firestore security rules). To make your photo avatar and outfit images they are sent securely to Google's Gemini API by your own generator — on the paid Gemini API, Google doesn't use them to train its models. Nothing else sees them. Delete them any time: that removes the originals, every avatar version and every try-on image.`
+  : `In this demo your photos are processed only on this device to draw the illustrated avatar. Sign in to make a photo avatar.`;
 G_DRAW.wiz = () => {
   const d = GZ.d, st = GZ.step, woman = d.gender === 'woman', steps = ['Gender','Body','Photos','Colouring','Generate','Review'];
   const dots = `<div class="gz-steps" aria-label="Step ${st} of 6">${steps.map((s, i) => `<span class="${i + 1 === st ? 'on' : i + 1 < st ? 'done' : ''}"><i></i>${s}</span>`).join('')}</div>`;
   let b = '', f = '';
   const nav = (next = 'Next', back = st > 1) => `${back ? `<button class="gz-btn ghost" data-gz="wzback">Back</button>` : ''}<button class="gz-btn" data-gz="wznext">${next}</button>`;
+  const prev = () => `<div class="gz-wprev">${gAvatar({ av: { ...gWizRecord(), face:'' }, items:[] })}</div>`;
   if(st === 1){ b = `<h3 class="gz-wh">Who should your avatar be?</h3><div class="gz-big3">${[['man','Man','👨'],['woman','Woman','👩'],['other','Other','🧑']].map(([v, l, e]) => `<button type="button" class="${d.gender === v ? 'on' : ''}" data-gz="set" data-k="gender" data-v="${v}"><span>${e}</span>${l}</button>`).join('')}</div><p class="gz-note">This sets the body shape, the clothing types and the grooming options (beard styles for men; more hair styles for women).</p>`; f = nav(); }
   else if(st === 2){ b = `<h3 class="gz-wh">Your body</h3><div class="gz-2">${gzF('Height', `<span class="gz-unit">${gzIn('h', d.h, 'inputmode="numeric" placeholder="' + (woman ? 162 : 175) + '"')}<em>cm</em></span>`)}${gzF('Weight', `<span class="gz-unit">${gzIn('w', d.w, 'inputmode="numeric" placeholder="' + (woman ? 58 : 72) + '"')}<em>kg</em></span>`)}</div>
       <div class="gz-field"><span>Body type${d.bodyGuess ? ` <em>photo suggests ${esc(G_BODY.find(x => x[0] === d.bodyGuess)?.[1] || '')}</em>` : ''}</span>${gzChips('body', G_BODY, d.body)}</div>
       <div class="gz-field"><span>Shoulder fit</span>${gzChips('fit', G_FIT, d.fit)}</div><div class="gz-field"><span>Waist fit</span>${gzChips('fitW', G_FIT, d.fitW)}</div>
-      <div class="gz-wprev">${gAvatar({ av: { ...d, h:+d.h, w:+d.w }, items:[], noFace:true })}</div>`; f = nav(); }
-  else if(st === 3){ b = `<h3 class="gz-wh">Two photos</h3>
-      <div class="gz-priv"><b>${ic('lock', 14)} Private by design</b><p>Your photos stay in your own account — only you can read them (Firestore rules), encrypted at rest by Google Cloud. They are processed on this device and used only to build this avatar, never shared or used for anything else. You can delete them any time.</p>
-      <label class="gz-tg"><input type="checkbox" data-f="consent" ${d.consentAt || d.consent ? 'checked' : ''}> I agree to store my photos for my avatar</label></div>
-      <div class="gz-phs"><div class="gz-phcard"><span class="gz-guide face">${d.face ? `<img src="${esc(d.face)}" alt="Your face photo">` : '<i></i>'}</span><b>Face photo</b><small>Look straight at the camera · plain background · soft, even light · hair as you usually wear it</small><button type="button" class="gz-pill ${d.face ? '' : 'dark'}" data-gz="wzface">${ic('cam', 15)} ${d.face ? 'Retake' : 'Take or upload'}</button></div>
-      <div class="gz-phcard"><span class="gz-guide body">${d.bodyPhoto ? `<img src="${esc(d.bodyPhoto)}" alt="Your full-body photo">` : '<i></i>'}</span><b>Full body <em>optional</em></b><small>Stand straight, arms slightly away · plain wall · fitted clothes · whole body in frame</small><button type="button" class="gz-pill" data-gz="wzbody">${ic('cam', 15)} ${d.bodyPhoto ? 'Retake' : 'Take or upload'}</button></div></div>
-      ${d.face ? `<label class="gz-tg"><input type="checkbox" data-f="useFace" ${d.useFace !== false ? 'checked' : ''}> Use my face photo on the avatar</label>` : ''}
-      <p class="gz-note">No photos? That's fine — skip and the avatar is drawn from your choices.</p>`; f = nav(d.face || d.bodyPhoto ? 'Next' : 'Skip photos'); }
-  else if(st === 4){ b = `<h3 class="gz-wh">Skin & hair${d.face ? ' <em>read from your photo</em>' : ''}</h3>
+      <details class="gz-more" ${d.m_ch || d.m_wa || d.m_hp ? 'open' : ''}><summary>Measurements <em>optional, for a closer fit</em></summary><div class="gz-2 three">${[['m_ch', woman ? 'Bust' : 'Chest'], ['m_wa', 'Waist'], ['m_hp', 'Hips']].map(([k, l]) => gzF(l, `<span class="gz-unit">${gzIn(k, d[k], 'inputmode="numeric" placeholder="—"')}<em>cm</em></span>`)).join('')}</div></details>
+      ${prev()}`; f = nav(); }
+  else if(st === 3){
+    const card = (k, title, opt, tip, guide) => { const src = k === 'face' ? d.face : d.bodyPhoto, has = k === 'face' ? d.hasFace : d.hasBody, busy = GZ.busy === k, chk = k === 'face' ? d.chkFace : d.chkBody;
+      return `<div class="gz-phcard ${chk?.block.length ? 'bad' : ''}"><span class="gz-guide ${guide}">${busy ? '<span class="gz-skel"></span>' : src ? `<img src="${esc(src)}" alt="Your ${k} photo">` : has ? `<span class="gz-saved">${ic('check', 16)} Saved privately</span>` : '<i></i>'}</span>
+        <b>${title}${opt ? ' <em>optional</em>' : ''}</b>${busy ? '<small>Checking your photo…</small>' : chk ? gChk(chk) : `<small>${tip}</small>`}
+        <div class="gz-row2"><button type="button" class="gz-pill ${has ? '' : k === 'face' ? 'dark' : ''}" data-gz="${k === 'face' ? 'wzface' : 'wzbody'}" ${d.consent && !GZ.busy ? '' : 'disabled'}>${ic('cam', 15)} ${has ? 'Retake' : 'Take or upload'}</button>${has ? `<button type="button" class="gz-pill" data-gz="wzrm" data-v="${k}" aria-label="Remove ${k} photo">${ic('trash', 14)}</button>` : ''}</div></div>`; };
+    b = `<h3 class="gz-wh">Two photos</h3>
+      <div class="gz-priv"><b>${ic('lock', 14)} Private by design</b><p>${gPrivTxt()}</p>
+      <label class="gz-tg"><input type="checkbox" data-gz="wzconsent" ${d.consent ? 'checked' : ''}> I agree to store my photos and use them to make my avatar</label></div>
+      <div class="gz-phs">${card('face', 'Face photo', false, 'Look straight at the camera · no sunglasses or hat · soft, even light · hair as you usually wear it', 'face')}${card('body', 'Full body', true, 'Stand straight, arms slightly away · plain wall · fitted clothes · head to feet in frame', 'body')}</div>
+      ${d.hasFace ? `<label class="gz-tg"><input type="checkbox" data-f="useFace" ${d.useFace !== false ? 'checked' : ''}> ${gAiOn() ? 'Make a photo avatar from my photos' : 'Use my face on the avatar'}</label>` : ''}
+      <p class="gz-note">${d.consent ? 'No photos? That’s fine — skip and the illustrated avatar is drawn from your choices.' : 'Tick the box above to add photos, or skip them for the illustrated avatar.'}</p>`;
+    f = nav(d.hasFace || d.hasBody ? 'Next' : 'Skip photos'); }
+  else if(st === 4){ b = `<h3 class="gz-wh">Skin & hair${d.chkFace ? ' <em>read from your photo — change anything</em>' : ''}</h3>
       <div class="gz-field"><span>Skin tone</span><div class="gz-sw lg">${G_SKIN.map(([n, h]) => `<button type="button" class="${d.skin === h ? 'on' : ''}" data-gz="set" data-k="skin" data-v="${h}" style="--c:${h}" aria-label="${n}" title="${n}"></button>`).join('')}</div></div>
       <div class="gz-field"><span>Hair colour</span><div class="gz-sw lg">${G_HAIRC.map(([n, h]) => `<button type="button" class="${d.hairC === h ? 'on' : ''}" data-gz="set" data-k="hairC" data-v="${h}" style="--c:${h}" aria-label="${n}" title="${n}"></button>`).join('')}</div></div>
-      <div class="gz-field"><span>Hairstyle</span><div class="gz-car hs sm">${G_HAIR.filter(h => d.gender === 'other' || h[2] === (woman ? 'w' : 'm')).map(h => `<button type="button" class="gz-ci hs ${(d.hair || (woman ? 'wlong' : 'side')) === h[0] ? 'on' : ''}" data-gz="set" data-k="hair" data-v="${h[0]}" aria-label="${esc(h[1])}">${gAvatar({ av:{ ...d, face:'' }, crop:'head', hair:h[0], label:'' })}<small>${esc(h[1])}</small></button>`).join('')}</div></div>
-      ${woman ? '' : `<div class="gz-field"><span>Beard</span><div class="gz-car hs sm">${G_BEARD.map(h => `<button type="button" class="gz-ci hs ${(d.beard || 'stubble') === h[0] ? 'on' : ''}" data-gz="set" data-k="beard" data-v="${h[0]}" aria-label="${esc(h[1])}">${gAvatar({ av:{ ...d, face:'' }, crop:'head', beard:h[0], label:'' })}<small>${esc(h[1])}</small></button>`).join('')}</div></div>`}`; f = nav(); }
-  else if(st === 5){ b = `<div class="gz-gen"><div class="gz-genfig">${gAvatar({ av:{ ...d, h:+d.h, w:+d.w } })}</div><b>Building your avatar…</b><small>Scaling to ${+d.h || (woman ? 162 : 175)} cm · ${+d.w || (woman ? 58 : 72)} kg · ${esc(G_BODY.find(x => x[0] === d.body)?.[1] || '')}</small></div>`;
-    setTimeout(() => { if(GZ?.kind === 'wiz' && GZ.step === 5){ GZ.step = 6; G_DRAW.wiz(); } }, RM ? 0 : 1400); }
-  else { b = `<div class="gz-review"><div class="gz-stage"><div class="gz-fig">${gAvatar({ av:{ ...d, h:+d.h, w:+d.w }, items: gItems(gPlan(todayKey()).items) })}</div></div>
-      <p class="gz-note">Your avatar is drawn from your measurements, colouring${d.face && d.useFace !== false ? ' and your face photo' : ''}. Clothes are layered onto it in their real colours and patterns.</p>
-      <div class="gz-row2"><button type="button" class="gz-pill" data-gz="wzgo" data-v="2">Adjust body</button><button type="button" class="gz-pill" data-gz="wzgo" data-v="3">Photos</button><button type="button" class="gz-pill" data-gz="wzgo" data-v="4">Skin & hair</button><button type="button" class="gz-pill" data-gz="wzregen">${ic('rep', 15)} Regenerate</button></div></div>`;
-    f = `<button class="gz-btn" data-gz="wzsave">Accept avatar</button>`; }
+      <div class="gz-field"><span>Hairstyle</span><div class="gz-car hs sm">${G_HAIR.filter(h => d.gender === 'other' || h[2] === (woman ? 'w' : 'm')).map(h => `<button type="button" class="gz-ci hs ${(d.hair || (woman ? 'wlong' : 'side')) === h[0] ? 'on' : ''}" data-gz="set" data-k="hair" data-v="${h[0]}" aria-label="${esc(h[1])}">${gAvatar({ av:{ ...d, head:null }, crop:'head', hair:h[0], label:'' })}<small>${esc(h[1])}</small></button>`).join('')}</div></div>
+      ${woman ? '' : `<div class="gz-field"><span>Beard</span><div class="gz-car hs sm">${G_BEARD.map(h => `<button type="button" class="gz-ci hs ${(d.beard || 'stubble') === h[0] ? 'on' : ''}" data-gz="set" data-k="beard" data-v="${h[0]}" aria-label="${esc(h[1])}">${gAvatar({ av:{ ...d, head:null }, crop:'head', beard:h[0], label:'' })}<small>${esc(h[1])}</small></button>`).join('')}</div></div>`}
+      ${gAiCan(d) ? `<p class="gz-note">Next: your photo avatar is made in 3 versions · ${gLeft('av')} of ${G_AI_LIM.av} left today.</p>` : ''}`; f = nav(gAiCan(d) ? 'Generate my avatar' : 'Next'); }
+  else if(st === 5 && GZ.job !== undefined && (GZ.job || GZ.err || GZ.sending)){
+    const j = GZ.job && (S.gjobs || []).find(x => x.id === GZ.job);
+    if(GZ.err || j?.st === 'failed'){
+      b = `<div class="gz-gen"><div class="gz-genfig ai fail">${G_SIL}</div><b>We couldn't make your avatar</b><small>${esc(GZ.err || j?.err || 'Please try again.')}</small></div>`;
+      f = `<div class="gz-fstack"><button class="gz-btn" data-gz="wzregen">Try again</button><button class="gz-btn ghost" data-gz="wzillus">Use the illustrated avatar for now</button></div>`;
+    } else {
+      const working = j?.st === 'working', t0 = j?.createdAt || GZ.t0 || Date.now();
+      b = `<div class="gz-gen"><div class="gz-genfig ai">${G_SIL}<span class="gz-scan"></span></div><b id="gzGenT">Matching your features…</b>
+        <small>${GZ.sending ? 'Uploading your photos securely…' : working ? 'Making 3 versions and checking each one really looks like you.' : 'Waiting for your avatar generator — it starts within about 5 minutes and takes a few more. You can close this; we’ll notify you when it’s ready.'}</small>
+        <span class="gz-gst"><i></i>${GZ.sending ? 'Uploading' : working ? 'Generating' : 'Queued'} · <span id="gzGenE">${gMmSs(Date.now() - t0)}</span></span></div>`;
+      f = `<div class="gz-fstack"><button class="gz-btn ghost" data-gzclose>Close — we'll notify you</button></div>`;
+      clearInterval(G_GENT);
+      G_GENT = setInterval(() => { const el = $('#gzGenT'); if(!el || GZ?.kind !== 'wiz' || GZ.step !== 5){ clearInterval(G_GENT); return; }
+        el.textContent = ['Matching your features…', 'Shaping your body…', 'Setting the studio light…', 'Final touches…'][Math.floor((Date.now() - t0) / 5000) % 4];
+        const e = $('#gzGenE'); if(e) e.textContent = gMmSs(Date.now() - t0); }, 1000);
+    }
+  }
+  else if(st === 5){ b = `<div class="gz-gen"><div class="gz-genfig">${gAvatar({ av: gWizRecord() })}</div><b>Building your avatar…</b><small>Scaling to ${+d.h || (woman ? 162 : 175)} cm · ${+d.w || (woman ? 58 : 72)} kg · ${esc(G_BODY.find(x => x[0] === d.body)?.[1] || '')}</small></div>`;
+    setTimeout(() => { if(GZ?.kind === 'wiz' && GZ.step === 5 && !GZ.job){ GZ.step = 6; GZ.illus = true; G_DRAW.wiz(); } }, RM ? 0 : 1400); }
+  else {
+    const cands = GZ.illus ? [] : gWizCands();
+    if(cands.length){
+      const i = Math.min(GZ.pick || 0, cands.length - 1), c = cands[i], url = gImgUrl(c.img), j = GZ.job && (S.gjobs || []).find(x => x.id === GZ.job);
+      if(GZ.cmp && !d.face && d.hasFace && !GZ.facing){ GZ.facing = true; Promise.resolve(Store.avPhotoGet?.('face')).then(u => { if(u && GZ?.kind === 'wiz'){ GZ.d.face = u; gzPull(); G_DRAW.wiz(); } }); }
+      const img = (u, alt) => u ? `<img src="${u}" alt="${alt}">` : '<span class="gz-skel"></span>';
+      b = `<div class="gz-review ai"><div class="gz-seg" role="tablist"><button class="${GZ.cmp ? '' : 'on'}" data-gz="wzcmp" data-v="0" role="tab" aria-selected="${!GZ.cmp}">Avatar</button><button class="${GZ.cmp ? 'on' : ''}" data-gz="wzcmp" data-v="1" role="tab" aria-selected="${!!GZ.cmp}">Your photo | Avatar</button></div>
+        <div class="gz-stage ai">${GZ.cmp ? `<div class="gz-cmp"><figure>${img(d.face, 'Your face photo')}<figcaption>Your photo</figcaption></figure><figure>${img(url, 'Your photo avatar')}<figcaption>Your avatar</figcaption></figure></div>` : img(url, `Your photo avatar, version ${i + 1}`)}</div>
+        ${cands.length > 1 ? `<div class="gz-vars" role="radiogroup" aria-label="Pick the version most like you">${cands.map((r, n) => { const u = gImgUrl(r.img); return `<button type="button" class="${n === i ? 'on' : ''}" data-gz="wzpick" data-v="${n}" role="radio" aria-checked="${n === i}">${u ? `<img src="${u}" alt="Version ${n + 1}">` : '<span class="gz-skel"></span>'}<small>${j?.st === 'done' ? `Match ${Math.round((r.sim || 0) * 100)}%` : r.at ? gFmtD(new Date(r.at).toISOString().slice(0, 10), { day:'numeric', month:'short' }) : ''}</small></button>`; }).join('')}</div>` : ''}
+        ${GZ.adj ? gWizAdj(d) : ''}
+        <div class="gz-row2"><button type="button" class="gz-pill ${GZ.adj ? 'act' : ''}" data-gz="wzadj">Adjust body</button><button type="button" class="gz-pill" data-gz="wzgo" data-v="3">Photos</button><button type="button" class="gz-pill" data-gz="wzgo" data-v="4">Skin & hair</button><button type="button" class="gz-pill" data-gz="wzregen" ${gLeft('av') ? '' : 'disabled'}>${ic('rep', 15)} Regenerate</button></div>
+        <p class="gz-note">${j?.st === 'done' ? 'Pick the version that looks most like you. ' : ''}${gLeft('av')} of ${G_AI_LIM.av} avatar generations left today.</p></div>`;
+      f = `<button class="gz-btn" data-gz="wzaccept">Accept avatar</button>`;
+    } else {
+      b = `<div class="gz-review"><div class="gz-stage"><div class="gz-fig">${gAvatar({ av: gWizRecord(), items: gItems(gPlan(todayKey()).items) })}</div></div>
+        <p class="gz-note">Your illustrated avatar is drawn from your measurements and colouring${d.head && d.useFace !== false ? ', with your own face and hair from your photo' : ''}. Clothes are layered onto it in their real colours and patterns.${gAiOn() && !d.hasFace ? ' Add a face photo to make a photo-real avatar.' : ''}</p>
+        <div class="gz-row2"><button type="button" class="gz-pill" data-gz="wzgo" data-v="2">Adjust body</button><button type="button" class="gz-pill" data-gz="wzgo" data-v="3">Photos</button><button type="button" class="gz-pill" data-gz="wzgo" data-v="4">Skin & hair</button><button type="button" class="gz-pill" data-gz="wzregen">${ic('rep', 15)} Regenerate</button></div></div>`;
+      f = `<button class="gz-btn" data-gz="wzsave">Accept avatar</button>`;
+    }
+  }
   gzSheet('My Avatar', dots + b, f);
 };
+const G_REL = ['Much narrower', 'Narrower', 'As is', 'Broader', 'Much broader'];
+function gWizAdj(d){
+  const woman = d.gender === 'woman', rng = (k, label, min, max, val, fmt) => `<label class="gz-rng"><span>${label}<output>${fmt(val)}</output></span><input type="range" data-f="${k}" data-fmt="${k}" min="${min}" max="${max}" step="1" value="${val}"></label>`;
+  return `<div class="gz-adj">${rng('h', 'Height', 140, 210, +d.h || (woman ? 162 : 175), v => v + ' cm')}${rng('w', 'Weight', 40, 150, +d.w || (woman ? 58 : 72), v => v + ' kg')}
+    ${rng('sh', 'Shoulders', -2, 2, +d.sh || 0, v => G_REL[+v + 2])}${rng('wa', 'Waist', -2, 2, +d.wa || 0, v => G_REL[+v + 2].replace('Broader', 'Wider').replace('broader', 'wider'))}${rng('hp', 'Hips', -2, 2, +d.hp || 0, v => G_REL[+v + 2].replace('Broader', 'Wider').replace('broader', 'wider'))}
+    <button type="button" class="gz-btn" data-gz="wzupd" ${gLeft('av') ? '' : 'disabled'}>Update · keeps your face</button></div>`;
+}
+// what the avatar profile looks like after this wizard (photos themselves live in avph)
+function gWizRecord(extra = {}){
+  const d = GZ.d, a = gAv() || {};
+  return { gender: d.gender, h: +d.h || '', w: +d.w || '', body: d.body, fit: d.fit, fitW: d.fitW, sh: +d.sh || 0, wa: +d.wa || 0, hp: +d.hp || 0,
+    meas: { ch: +d.m_ch || 0, wa: +d.m_wa || 0, hp: +d.m_hp || 0 }, skin: d.skin, hairC: d.hairC,
+    hair: d.hair || (d.gender === 'woman' ? 'wlong' : 'side'), beard: d.gender === 'woman' ? 'clean' : (d.beard || 'stubble'),
+    head: d.hasFace ? (d.head || null) : null, useFace: d.useFace !== false, photos: { face: !!d.hasFace, body: !!d.hasBody },
+    consentAt: d.consent ? (a.consentAt || Date.now()) : 0, aiVer: a.aiVer || null, aiHist: a.aiHist || [], aiSeen: a.aiSeen || '',
+    mode: a.mode || (a.aiVer ? 'ai' : 'illus'), createdAt: a.createdAt || Date.now(), ...extra };
+}
+function gWizParams(d){
+  const n = (list, v) => list.find(x => x[1] === v || x[0] === v)?.[0] || '';
+  return { gender: d.gender, h: +d.h || 0, w: +d.w || 0, body: d.body, sh: +d.sh || 0, wa: +d.wa || 0, hp: +d.hp || 0, meas: { ch: +d.m_ch || 0, wa: +d.m_wa || 0, hp: +d.m_hp || 0 },
+    skinName: n(G_SKIN, d.skin), hairCName: n(G_HAIRC, d.hairC), hairName: (G_HAIR.find(h => h[0] === (d.hair || (d.gender === 'woman' ? 'wlong' : 'side'))) || [])[1] || '',
+    beardName: d.gender === 'woman' ? '' : (G_BEARD.find(b => b[0] === (d.beard || 'stubble')) || [])[1] || '' };
+}
+async function gWizSync(){
+  const d = GZ.d;
+  if(d.faceNew){ await Store.avPhoto?.('face', d.hasFace ? d.face : null); d.faceNew = false; }
+  if(d.bodyNew){ await Store.avPhoto?.('body', d.hasBody ? d.bodyPhoto : null); d.bodyNew = false; }
+}
+async function gWizGen(){
+  gzPull(); const d = GZ.d;
+  if(!gLeft('av')) return toast(`You've used today's ${G_AI_LIM.av} avatar generations — try again tomorrow`);
+  GZ.step = 5; GZ.job = null; GZ.err = ''; GZ.sending = true; GZ.adj = false; GZ.illus = false; GZ.t0 = Date.now(); G_DRAW.wiz();
+  try{
+    await gWizSync();
+    Store.styPut('av', gWizRecord());
+    const id = Store.avJob({ kind:'avatar', st:'queued', createdAt: Date.now(), p: gWizParams(d) });
+    if(GZ?.kind === 'wiz'){ GZ.job = id; GZ.sending = false; }
+  }catch(e){ console.warn(e); if(GZ?.kind === 'wiz'){ GZ.sending = false; GZ.err = 'Your photos could not be uploaded. Check your connection and try again.'; } }
+  if(GZ?.kind === 'wiz') G_DRAW.wiz();
+}
 async function gWizStep(dir){
   gzPull(); const d = GZ.d;
   if(dir > 0 && GZ.step === 2){ const h = +d.h, w = +d.w; if(d.h && (h < 100 || h > 230)) return toast('Height should be between 100 and 230 cm'); if(d.w && (w < 30 || w > 250)) return toast('Weight should be between 30 and 250 kg'); }
-  if(dir > 0 && GZ.step === 3 && (d.face || d.bodyPhoto) && !d.consent) return toast('Please tick the consent box to keep your photos');
-  GZ.step = Math.max(1, Math.min(6, GZ.step + dir)); G_DRAW.wiz();
+  if(dir > 0 && GZ.step === 3){
+    if(GZ.busy) return toast('Still checking your photo…');
+    const bad = [...(d.hasFace ? d.chkFace?.block || [] : []), ...(d.hasBody ? d.chkBody?.block || [] : [])]; if(bad.length) return toast(bad[0]);
+    if((d.hasFace || d.hasBody) && !d.consent) return toast('Please tick the consent box to keep your photos');
+  }
+  if(dir > 0 && GZ.step === 4 && gAiCan(d)) return gWizGen();
+  if(dir < 0 && GZ.step === 6) GZ.step = 5;      // back from Review goes to Colouring
+  GZ.job = dir < 0 ? undefined : GZ.job; GZ.illus = false;
+  GZ.step = Math.max(1, Math.min(6, GZ.step + dir)); if(GZ.step === 5 && dir < 0) GZ.step = 4;
+  G_DRAW.wiz();
 }
-function gWizSave(){
-  gzPull(); const { consent, bodyGuess, ...d } = GZ.d;
-  d.h = +d.h || ''; d.w = +d.w || ''; if(consent && !d.consentAt) d.consentAt = Date.now(); if(!d.face && !d.bodyPhoto) d.consentAt = d.consentAt || 0;
-  d.hair = d.hair || (d.gender === 'woman' ? 'wlong' : 'side'); d.beard = d.gender === 'woman' ? 'clean' : (d.beard || 'stubble'); d.useFace = d.useFace !== false; d.createdAt = d.createdAt || Date.now();
-  Store.styPut('av', d); gzClose(); gHaptic(20); toast('Your avatar is ready ✨');
+// illustrated avatar accepted (or chosen while the photo avatar isn't available)
+async function gWizSave(mode = 'illus'){
+  gzPull(); try{ await gWizSync(); }catch{}
+  const a = gAv(), j = GZ.job && (S.gjobs || []).find(x => x.id === GZ.job);
+  Store.styPut('av', gWizRecord({ mode: a?.aiVer && mode !== 'illus' ? 'ai' : 'illus', aiSeen: j && j.st === 'failed' ? 'x' + j.id : (a?.aiSeen || '') }));
+  gzClose(); gHaptic(20); toast('Your avatar is ready ✨');
+}
+async function gWizAccept(){
+  gzPull(); const cands = gWizCands(), c = cands[Math.min(GZ.pick || 0, cands.length - 1)]; if(!c) return gWizSave();
+  try{ await gWizSync(); }catch{}
+  const a = gAv() || {}, j = GZ.job && (S.gjobs || []).find(x => x.id === GZ.job);
+  const ver = { img: c.img, cut: c.cut, pose: c.pose || {}, sim: c.sim || 0, at: c.at || Date.now(), job: c.job || '' };
+  const hist = [ver, ...(a.aiHist || []).filter(v => v.img !== ver.img)], keep = hist.slice(0, 12);
+  // the versions you didn't pick are deleted; accepted ones stay in your history (up to 12)
+  const drop = [...(j?.st === 'done' ? j.res.filter(r => r.img !== ver.img && !keep.some(v => v.img === r.img)) : []), ...hist.slice(12)].flatMap(r => [r.img, r.cut]);
+  if(drop.length) Store.avImgDel?.(drop);
+  Store.styPut('av', gWizRecord({ aiVer: ver, aiHist: keep, aiSeen: j?.id || a.aiSeen || '', mode:'ai' }));
+  gzClose(); gHaptic(20); toast('Your photo avatar is ready ✨');
+}
+// photo checks download ~10 MB of models the first time: never let a stalled phone leave the wizard spinning
+const gLimit = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('photo checks timed out')), ms))]);
+async function gWizPhoto(k){
+  const d = GZ.d; if(!d.consent) return toast('Please tick the consent box first');
+  const [file] = await gPick(false, k === 'face' ? 'user' : 'environment'); if(!file || GZ?.kind !== 'wiz') return;
+  GZ.busy = k; G_DRAW.wiz();
+  try{
+    if(k === 'face'){
+      let r; try{ r = await gLimit(gFaceCheck(file), 60000); }catch(e){ console.warn('photo checks unavailable', e); const o = await gFacePhoto(file); r = { photo: o.face, skin: o.skin, hairC: o.hairC, block:[], warn:["Photo checks aren't available on this device — make sure your face is clear and facing the camera"], ok:[] }; }
+      Object.assign(d, { face: r.photo, faceNew: true, hasFace: true, chkFace: { block: r.block, warn: r.warn, ok: r.ok } });
+      if(!r.block.length){
+        if(r.skin) d.skin = r.skin; if(r.hairC) d.hairC = r.hairC; d.skinPhoto = r.skinPhoto || ''; d.head = r.head || null;
+        if(r.hairLen) d.hair = G_HAIR_GUESS[d.gender === 'woman' ? 'w' : 'm'][r.hairLen];
+        if(r.beard && d.gender !== 'woman') d.beard = r.beard;
+      }
+    } else {
+      let r; try{ r = await gLimit(gBodyCheck(file), 60000); }catch(e){ console.warn('photo checks unavailable', e); const o = await gBodyPhoto(file); r = { photo: o.bodyPhoto, bodyGuess: o.bodyGuess, block:[], warn:["Photo checks aren't available on this device"], ok:[] }; }
+      Object.assign(d, { bodyPhoto: r.photo, bodyNew: true, hasBody: true, chkBody: { block: r.block, warn: r.warn, ok: r.ok } });
+      if(r.bodyGuess && !r.block.length){ d.bodyGuess = r.bodyGuess; d.body = r.bodyGuess; }
+    }
+  }catch(e){ console.warn(e); toast('That photo could not be read'); }
+  if(GZ?.kind === 'wiz'){ GZ.busy = ''; gzPull(); G_DRAW.wiz(); }
+}
+function gWizRemove(k){
+  const d = GZ.d;
+  if(k === 'face') Object.assign(d, { face:'', hasFace:false, faceNew:true, chkFace:null, head:null, skinPhoto:'' });
+  else Object.assign(d, { bodyPhoto:'', hasBody:false, bodyNew:true, chkBody:null, bodyGuess:'' });
+  gzPull(); G_DRAW.wiz();
+}
+// Profile: switch between saved photo-avatar versions and the illustrated one
+function gAvVersions(){
+  const a = gAv(); if(!a?.aiHist?.length || !gAiOn()) return '';
+  const on = a.mode === 'illus' ? 'illus' : a.aiVer?.img;
+  return `<div class="gz-card2 vers"><h3>Avatar versions <span class="mut">tap to switch</span></h3><div class="gz-vers">${a.aiHist.map((v, i) => { const u = gImgUrl(v.cut); return `<button class="${on === v.img ? 'on' : ''}" data-g="avver" data-v="${esc(v.img)}" aria-pressed="${on === v.img}" aria-label="Photo avatar version ${i + 1}">${u ? `<img src="${u}" alt="">` : '<span class="gz-skel"></span>'}</button>`; }).join('')}
+    <button class="${on === 'illus' ? 'on' : ''} il" data-g="avver" data-v="illus" aria-pressed="${on === 'illus'}" aria-label="Illustrated avatar">${gAvatar({ av:{ ...a }, items:[] })}</button></div>
+    <small class="gz-lim">${gLeft('av')} of ${G_AI_LIM.av} avatar generations · ${gLeft('tr')} of ${G_AI_LIM.tr} try-on renders left today</small></div>`;
+}
+function gAvStatus(){
+  const j = gAiLastJob(), a = gAv(); if(!j || !gAiOn()) return '';
+  if(j.st === 'queued' || j.st === 'working') return `<button class="gz-avst" data-g="wizard"><span class="dot"></span><span><b>Making your photo avatar…</b><small>${j.st === 'working' ? 'Generating now' : 'Waiting for the generator'} · we'll notify you</small></span>${ic('next', 16)}</button>`;
+  if(j.st === 'done' && j.id !== a?.aiSeen) return `<button class="gz-avst ok" data-g="wizard"><span class="dot"></span><span><b>Your new avatar is ready</b><small>${plural(j.res?.length || 0, 'version')} to choose from</small></span>${ic('next', 16)}</button>`;
+  if(j.st === 'failed' && j.id !== a?.aiSeen && a?.aiSeen !== 'x' + j.id) return `<button class="gz-avst bad" data-g="wizard"><span class="dot"></span><span><b>Your avatar couldn't be made</b><small>${esc(j.err || 'Tap to try again')}</small></span>${ic('next', 16)}</button>`;
+  return '';
+}
+async function gAvWipe(){
+  if(!confirm('Delete your photos, your avatar, every saved version and every try-on image? Your clothes and outfits stay.')) return;
+  const a = gAv() || {}, ids = new Set();
+  for(const v of a.aiHist || []){ ids.add(v.img); ids.add(v.cut); }
+  for(const j of S.gjobs || []) for(const r of j.res || []){ ids.add(r.img); ids.add(r.cut); }
+  try{ await Store.avWipe?.([...ids].filter(Boolean), (S.gjobs || []).map(j => j.id)); }catch(e){ console.warn(e); }
+  Store.styDel('av', 'av'); for(const u of GIMG.values()) if(u) URL.revokeObjectURL(u); GIMG.clear();
+  toast('Photos, avatar and try-on images deleted');
 }
 
 /* ---------- clicks ---------- */
@@ -10665,7 +11152,9 @@ $('#view').addEventListener('click', e => {
   // profile, insights, wishlist, calendar
   else if(a === 'wizard') gWizard();
   else if(a === 'defocc'){ gSaveCfg({ occ:v }); }
-  else if(a === 'avdel'){ if(!confirm('Delete your photos and avatar permanently? Your clothes and outfits stay.')) return; Store.styDel('av', 'av'); toast('Photos and avatar deleted'); }
+  else if(a === 'avdel') gAvWipe();
+  else if(a === 'avver'){ const av = gAv(); if(!av) return; const ver = v === 'illus' ? null : (av.aiHist || []).find(x => x.img === v); Store.styPut('av', { ...av, mode: ver ? 'ai' : 'illus', aiVer: ver || av.aiVer }); gHaptic(10); }
+  else if(a === 'render') gRender(gItems(String(v || '').split(',').filter(Boolean)));
   else if(a === 'nudge'){ const nv = S.G.it.filter(i => !+i.wc && (i.st || 'ok') === 'ok'); if(!nv.length) return; const it = nv[Math.floor(Math.random() * nv.length)], d = addDays(t, 1), p = gPlan(d);
     gSavePlan({ ...p, lock:[it.id], items: gGenFor(d, p.occ, p.seed || 0, [it.id]) }); S.gday = d; go('g-home'); toast(`${it.name} is planned for tomorrow`); }
   else if(a === 'wishEd') gWishEd(id);
@@ -10787,18 +11276,22 @@ $('#gzSheet').addEventListener('click', async e => {
   // wizard
   else if(a === 'wznext') gWizStep(1);
   else if(a === 'wzback') gWizStep(-1);
-  else if(a === 'wzgo'){ GZ.step = +v; G_DRAW.wiz(); }
-  else if(a === 'wzregen'){ GZ.step = 5; G_DRAW.wiz(); }
+  else if(a === 'wzgo'){ GZ.step = +v; GZ.illus = false; GZ.adj = false; G_DRAW.wiz(); }
+  else if(a === 'wzregen'){ if(gAiCan(d)) gWizGen(); else { GZ.job = undefined; GZ.err = ''; GZ.step = 5; G_DRAW.wiz(); } }
+  else if(a === 'wzupd') gWizGen();
   else if(a === 'wzsave') gWizSave();
-  else if(a === 'wzface' || a === 'wzbody'){
-    if(!GZ.d.consent) return toast('Please tick the consent box first');
-    const [f] = await gPick(false, a === 'wzface' ? 'user' : 'environment'); if(!f || GZ?.kind !== 'wiz') return;
-    toast(a === 'wzface' ? 'Reading your photo…' : 'Removing the background…');
-    try{ if(a === 'wzface'){ const r = await gFacePhoto(f); Object.assign(GZ.d, r); }
-      else { const r = await gBodyPhoto(f); GZ.d.bodyPhoto = r.bodyPhoto; if(r.bodyGuess){ GZ.d.bodyGuess = r.bodyGuess; GZ.d.body = r.bodyGuess; } }
-      G_DRAW.wiz(); }catch{ toast('That photo could not be read'); }
-  }
+  else if(a === 'wzillus') gWizSave('illus');
+  else if(a === 'wzaccept') gWizAccept();
+  else if(a === 'wzface' || a === 'wzbody') gWizPhoto(a === 'wzface' ? 'face' : 'body');
+  else if(a === 'wzrm') gWizRemove(v);
+  else if(a === 'wzconsent'){ d.consent = b.checked; G_DRAW.wiz(); }
+  else if(a === 'wzpick'){ GZ.pick = +v; gHaptic(8); G_DRAW.wiz(); }
+  else if(a === 'wzcmp'){ GZ.cmp = v === '1'; G_DRAW.wiz(); }
+  else if(a === 'wzadj'){ GZ.adj = !GZ.adj; G_DRAW.wiz(); }
 });
+// live values next to the Adjust body sliders
+$('#gzSheet').addEventListener('input', e => { const r = e.target.closest('input[type=range][data-fmt]'); if(!r) return; const o = r.parentElement.querySelector('output'), k = r.dataset.fmt, v = +r.value;
+  if(o) o.textContent = k === 'h' ? v + ' cm' : k === 'w' ? v + ' kg' : k === 'sh' ? G_REL[v + 2] : G_REL[v + 2].replace('roader', 'ider'); });
 addEventListener('keydown', e => { if(e.key === 'Escape'){ if(!$('#gzShow').hidden) $('#gzShow').hidden = true; else if(!$('#gzSheet').hidden) gzClose(); } });
 
 /* ---------- after each render, main-menu card, demo data ---------- */

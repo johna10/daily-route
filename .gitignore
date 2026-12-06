@@ -21,3 +21,7 @@ main.py
 .env
 .env.*
 *.key
+
+# avatar generator dependencies
+avatar/node_modules/
+avatar/out/

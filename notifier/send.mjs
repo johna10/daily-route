@@ -30,7 +30,11 @@ const WINDOW = 180;
 const HWIN = 90;      // same for a single habit's reminder: later than this it's no longer useful   // minutes after a slot's time in which it may still be sent (GitHub cron runs can be late)
 
 const sa = process.env.FIREBASE_SERVICE_ACCOUNT;
-if(!sa){ console.error('FIREBASE_SERVICE_ACCOUNT is not set'); process.exit(1); }
+if(!sa){
+  // scheduled runs pass quietly until the secret is added (no failed-run e-mail every 30 minutes); a run started by hand still fails
+  if(process.env.GITHUB_EVENT_NAME === 'schedule'){ console.log('::notice::The FIREBASE_SERVICE_ACCOUNT secret is not set — skipping until it is added (see notifier/README.md)'); process.exit(0); }
+  console.error('FIREBASE_SERVICE_ACCOUNT is not set'); process.exit(1);
+}
 initializeApp({ credential: cert(JSON.parse(sa)) });
 const db = getFirestore(), fcm = getMessaging();
 

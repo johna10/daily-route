@@ -167,6 +167,19 @@ service cloud.firestore {
         && (!('g' in d) || (ntBase(d.g, ['on','at','days','outfit','event','hair','prod','ahead'])
           && d.g.outfit is bool && d.g.event is bool && d.g.hair is bool && d.g.prod is bool && d.g.ahead in [0, 1, 2, 3]));
     }
+    function validAvPhoto(d) {
+      return d.keys().hasOnly(['d','at']) && d.keys().hasAll(['d','at'])
+        && d.d is string && d.d.size() <= 900000 && d.d.matches('^data:image/(jpeg|png|webp);base64,.*')
+        && d.at is int;
+    }
+    // a request: a new avatar from the photos (p = body + colouring) or an outfit try-on on avatar version ver
+    function validAvJob(d) {
+      return d.st == 'queued' && d.createdAt is int && (
+        (d.kind == 'avatar' && d.keys().hasOnly(['kind','st','createdAt','p']) && d.p is map && d.p.size() <= 20)
+        || (d.kind == 'tryon' && d.keys().hasOnly(['kind','st','createdAt','ver','key','items'])
+            && d.ver is string && d.ver.size() <= 40 && d.key is string && d.key.size() <= 400
+            && d.items is list && d.items.size() >= 1 && d.items.size() <= 8));
+    }
     // Style & Grooming: users/{uid}/style/{docId} = { k: kind, j: the record as JSON text } (photos are data URLs inside j)
     function validStyle(d) {
       return d.keys().hasOnly(['k','j']) && d.keys().hasAll(['k','j'])
@@ -267,6 +280,22 @@ service cloud.firestore {
           && validLife(request.resource.data);
       }
 
+      // Style & Grooming photo avatar (made by avatar/run.mjs on GitHub Actions with the Gemini key, which the app never sees)
+      // avph = the user's photos (only they can read them) · avjobs = requests · avimg = results and avlim = daily counters (written only by the job)
+      match /avph/{pid} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid) && pid in ['face', 'body', 'head'] && validAvPhoto(request.resource.data);
+      }
+      match /avjobs/{jid} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && jid.matches('^[A-Za-z0-9]{6,32}$') && validAvJob(request.resource.data);
+      }
+      match /avimg/{iid} {
+        allow read, delete: if isOwner(uid);
+      }
+      match /avlim/{day} {
+        allow read: if isOwner(uid);
+      }
       match /style/{gid} {
         allow read, delete: if isOwner(uid);
         allow create, update: if isOwner(uid)

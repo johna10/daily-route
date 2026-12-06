@@ -1,0 +1,51 @@
+# Daily Route · Style & Grooming avatar generator — runs avatar/run.mjs every 5 minutes (free for public repositories).
+# A quick check runs first (only firebase-admin); the heavy part (Gemini, face matching, image processing) is
+# installed and run only when someone is waiting for an avatar or a try-on, or a morning outfit render is due.
+# Needs two repository secrets: FIREBASE_SERVICE_ACCOUNT and GEMINI_API_KEY.
+# Optional repository variables: GEMINI_IMAGE_MODEL, AV_DAY, TRY_DAY, AV_MIN_SIM, AV_TRY_SIM.
+name: Avatar generator
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: avatar
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: avatar
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: avatar
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: avatar/package-lock.json
+      - name: Anything to do?
+        id: check
+        run: |
+          npm ci --omit=optional --no-audit --no-fund
+          node run.mjs --check
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          HAS_GEMINI: ${{ secrets.GEMINI_API_KEY != '' }}
+      - name: Install image tools
+        if: steps.check.outputs.work == 'true' || github.event_name == 'workflow_dispatch'
+        run: npm ci --no-audit --no-fund
+      - name: Make avatars and try-ons
+        if: steps.check.outputs.work == 'true' || github.event_name == 'workflow_dispatch'
+        run: node run.mjs
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
+          AV_DAY: ${{ vars.AV_DAY }}
+          TRY_DAY: ${{ vars.TRY_DAY }}
+          AV_MIN_SIM: ${{ vars.AV_MIN_SIM }}
+          AV_TRY_SIM: ${{ vars.AV_TRY_SIM }}
