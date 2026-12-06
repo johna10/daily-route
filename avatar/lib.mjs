@@ -17,6 +17,7 @@ export const MODEL = process.env.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image';
 export const dataUrlToBuf = u => { const m = /^data:([^;]+);base64,(.*)$/s.exec(u || ''); return m ? { mime: m[1], buf: Buffer.from(m[2], 'base64') } : null; };
 export const bufToDataUrl = (buf, mime) => `data:${mime};base64,${buf.toString('base64')}`;
 export const ms = t0 => Date.now() - t0;
+export const png = async buf => (await import('sharp')).default(buf).png().toBuffer();   // saved avatars are WebP; Gemini gets PNG
 
 /* ---------- prompts ---------- */
 const word = (n, words) => words[Math.max(0, Math.min(words.length - 1, Math.round(n) + 2))];

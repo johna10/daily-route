@@ -22,22 +22,55 @@ const args = process.argv.slice(2), CHECK = args.includes('--check'), LOCAL = ar
 const AV_DAY = +(process.env.AV_DAY || 10), TRY_DAY = +(process.env.TRY_DAY || 50), VARIANTS = 3, RETRIES = 2;
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
-/* ---------- local test mode: the whole image pipeline on files, no Firestore ---------- */
+/* ---------- local test mode: the same avatar + try-on pipeline on files, no Firestore ----------
+   node --env-file=.env run.mjs --local face.jpg [body.jpg] --out dir [--mock] [--n 3] [--wear dir] [--no-try]
+   --wear dir: garment photos named by slot, e.g. top-tee.jpg, bottom-jeans.jpg, outer-jacket.jpg, shoes-boots.jpg, onepiece-kurta.jpg
+   Without --wear it dresses the best version in a described outfit (navy tee, olive jacket, charcoal trousers, black shoes). */
 if(LOCAL){
-  const files = args.filter(a => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--out'), out = args[args.indexOf('--out') + 1] || 'out';
+  const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
+  const files = args.filter((a, i) => !a.startsWith('--') && !['--out', '--n', '--wear'].includes(args[i - 1])), out = opt('--out') || 'out', N = +(opt('--n') || 3);
   mkdirSync(out, { recursive: true });
-  const toUrl = f => L.bufToDataUrl(readFileSync(f), f.endsWith('.png') ? 'image/png' : 'image/jpeg');
+  const toUrl = f => L.bufToDataUrl(readFileSync(f), /\.png$/i.test(f) ? 'image/png' : /\.webp$/i.test(f) ? 'image/webp' : 'image/jpeg');
   const face = await L.forUpload(toUrl(files[0]), 1024), body = files[1] ? await L.forUpload(toUrl(files[1])) : null;
-  const p = { gender:'man', h:178, w:80, body:'athletic', sh:1, wa:0, hp:0, meas:{ ch:100 }, skinName:'Medium', hairCName:'Black', hairName:'Side part', beardName:'Full beard' };
-  console.log('PROMPT:\n' + L.avatarPrompt(p, 0, !!body) + '\n');
-  const ref = await L.analyse(L.dataUrlToBuf(face).buf); console.log('reference face found:', !!ref.face);
-  const gen = MOCK ? L.dataUrlToBuf(body || face).buf : await L.gemini([face, body].filter(Boolean), L.avatarPrompt(p, 0, !!body));
-  const t0 = Date.now(), st = await L.studio(gen), a = await L.analyse(st), chk = L.checkResult(a, ref.face, L.MIN_SIM), cut = await L.cutout(st);
-  const u1 = await L.toDataUrl(st), u2 = await L.toDataUrl(cut.png, true);
-  writeFileSync(`${out}/avatar.webp`, L.dataUrlToBuf(u1).buf); writeFileSync(`${out}/cutout.webp`, L.dataUrlToBuf(u2).buf);
-  console.log('check:', JSON.stringify(chk), '| pose:', JSON.stringify(L.poseOf(a)), `| sizes ${Math.round(u1.length / 1024)}KB / ${Math.round(u2.length / 1024)}KB | foreground ${(cut.share * 100).toFixed(0)}% | ${L.ms(t0)}ms`);
-  console.log('try-on passes for kurta+salwar+loafers:', JSON.stringify(L.tryGroups([{ cat:'ethnic', sub:'Kurta' }, { cat:'ethnic', sub:'Salwar' }, { cat:'shoes', sub:'Loafers' }]).map(g => g.slot)));
-  console.log('try-on passes for jeans+tee+jacket+sneakers+watch:', JSON.stringify(L.tryGroups([{ cat:'top' }, { cat:'bottom' }, { cat:'outer' }, { cat:'shoes' }, { cat:'watch' }]).map(g => g.slot)));
+  const p = { gender:'man', h:176, w:74, body:'athletic', sh:0, wa:0, hp:0, skinName:'Medium', hairCName:'Black', beardName:'Full beard' };
+  const ref = await L.analyse(L.dataUrlToBuf(face).buf); log('reference face found:', !!ref.face);
+  const vers = [];
+  for(let i = 0; i < N; i++){
+    for(let t = 0; t <= RETRIES; t++){
+      const t0 = Date.now();
+      try{
+        const gen = MOCK ? L.dataUrlToBuf(body || face).buf : await L.gemini([face, body].filter(Boolean), L.avatarPrompt(p, i, !!body), { seed: 11 + i * 7 + t });
+        const st = await L.studio(gen), a = await L.analyse(st), chk = L.checkResult(a, ref.face, L.MIN_SIM);
+        log(`version ${i + 1} try ${t + 1}: ${chk.ok ? 'ok' : 'rejected'} likeness ${chk.sim}${chk.why.length ? ' (' + chk.why.join('; ') + ')' : ''} ${L.ms(t0)}ms`);
+        writeFileSync(`${out}/v${i + 1}${chk.ok ? '' : '-rejected' + (t + 1)}.webp`, L.dataUrlToBuf(await L.toDataUrl(st)).buf);
+        if(chk.ok){ const cut = await L.cutout(st); writeFileSync(`${out}/v${i + 1}-cutout.webp`, L.dataUrlToBuf(await L.toDataUrl(cut.png, true)).buf); vers.push({ i: i + 1, st, sim: chk.sim }); break; }
+      }catch(e){ log(`version ${i + 1} try ${t + 1}: failed — ${e.message}`); if(e.status === 400 || e.status === 403 || /API key|billing|quota|permission/i.test(e.message)) process.exit(1); }
+    }
+  }
+  vers.sort((a, b) => b.sim - a.sim);
+  if(!vers.length){ log('no version passed the checks'); process.exit(1); }
+  log(`best: version ${vers[0].i} (likeness ${vers[0].sim})`);
+  if(!args.includes('--no-try')){
+    const wear = opt('--wear'), slotOf = f => (f.match(/^(top|bottom|outer|shoes|onepiece|watch|acc)/i) || [])[1]?.toLowerCase();
+    const CAT = { top:'top', bottom:'bottom', outer:'outer', shoes:'shoes', onepiece:'ethnic', watch:'watch', acc:'acc' };
+    const items = wear ? (await import('node:fs')).readdirSync(wear).filter(f => slotOf(f) && /\.(jpe?g|png|webp)$/i.test(f)).map(f => ({ cat: CAT[slotOf(f)], sub: slotOf(f) === 'onepiece' ? 'Kurta set' : '', name: f.replace(/^[a-z]+-?|\.\w+$/gi, '').replace(/[-_]/g, ' '), img: toUrl(`${wear}/${f}`) }))
+      : [{ cat:'top', sub:'T-shirt', col:'Navy' }, { cat:'outer', sub:'Jacket', col:'Olive', fab:'Cotton' }, { cat:'bottom', sub:'Trousers', col:'Charcoal' }, { cat:'shoes', sub:'Loafers', col:'Black', fab:'Leather' }];
+    let cur = await L.png(vers[0].st), base = await L.analyse(cur), step = 0;
+    for(const g of L.tryGroups(items)){
+      const imgs = await Promise.all(g.items.filter(x => x.img).map(x => L.forUpload(x.img, 1024)));
+      let done = false;
+      for(let t = 0; t <= 1 && !done; t++){
+        const t0 = Date.now();
+        try{
+          const raw = MOCK ? cur : await L.gemini([L.bufToDataUrl(cur, 'image/png'), ...imgs], L.tryPrompt(g, 1 + imgs.length), { seed: 7 + t });
+          const st = await L.studio(raw), a = await L.analyse(st), chk = L.checkResult(a, base.face, L.TRY_SIM);
+          log(`try-on ${g.slot}: ${chk.ok ? 'ok' : 'rejected'} likeness ${chk.sim}${chk.why.length ? ' (' + chk.why.join('; ') + ')' : ''} ${L.ms(t0)}ms`);
+          if(chk.ok){ cur = await L.png(st); done = true; writeFileSync(`${out}/try-${++step}-${g.slot}.webp`, L.dataUrlToBuf(await L.toDataUrl(st)).buf); }
+        }catch(e){ log(`try-on ${g.slot}: failed — ${e.message}`); }
+      }
+      if(!done){ log(`try-on stopped at ${g.slot}`); break; }
+    }
+  }
   process.exit(0);
 }
 
@@ -150,7 +183,7 @@ async function doAvatar(uref, id, job){
 async function doTryon(uref, id, job){
   const avd = await uref.collection('avimg').doc(job.ver).get();
   if(!avd.exists) throw Object.assign(new Error('avatar missing'), { user: 'Your avatar was deleted. Create it again first.' });
-  let cur = L.dataUrlToBuf(avd.data().d).buf;
+  let cur = await L.png(L.dataUrlToBuf(avd.data().d).buf);
   const ref = await L.analyse(cur);
   const items = (await Promise.all((job.items || []).slice(0, 8).map(i => uref.collection('style').doc(`it_${i}`).get()))).filter(d => d.exists).map(parseJ).filter(Boolean);
   if(!items.length) throw Object.assign(new Error('no items'), { user: 'Those clothes are no longer in your closet.' });
